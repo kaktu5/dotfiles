@@ -4,6 +4,7 @@
   ...
 }: let
   inherit (flake'.packages) neovim-wrapper;
+  inherit (lib.attrsets) genAttrs;
   inherit (lib.meta) getExe;
 in {
   persistenceUser'.directories = [".local/cache/neovim" ".local/state/neovim"];
@@ -16,6 +17,11 @@ in {
       VISUAL = getExe neovim-wrapper;
     };
 
-    xdg.mime-apps.default-applications."text/plain" = "nvim.desktop";
+    xdg.mime-apps.default-applications =
+      (_: "nvim.desktop")
+      |> genAttrs [
+        "text/markdown"
+        "text/plain"
+      ];
   };
 }

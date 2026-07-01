@@ -7,9 +7,8 @@
 }: let
   inherit (config.kkts.theme.colors) rgb;
   inherit (inputs'.helium-flake.packages) helium;
-  inherit (lib.attrsets) mapAttrs;
+  inherit (lib.attrsets) genAttrs mapAttrs;
   inherit (lib.generators) toJSON;
-  inherit (lib.kkts.hjem) toMimeMap;
   inherit (pkgs) makeBinaryWrapper symlinkJoin writeTextDir;
 
   rgb' =
@@ -89,8 +88,9 @@ in {
       permissions = "600";
     };
 
-    mime-apps.default-applications = toMimeMap {
-      "helium.desktop" = [
+    mime-apps.default-applications =
+      (_: "helium.desktop")
+      |> genAttrs [
         "application/xhtml+xml"
         "text/html"
         "x-scheme-handler/about"
@@ -98,6 +98,5 @@ in {
         "x-scheme-handler/https"
         "x-scheme-handler/unknown"
       ];
-    };
   };
 }
