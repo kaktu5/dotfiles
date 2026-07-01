@@ -4,6 +4,7 @@ vim.lsp.config("*", {
 
 vim.lsp.enable({
   "lua_ls",
+  "nib",
   "nixd",
   "tinymist",
   "tombi",

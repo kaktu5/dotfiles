@@ -20,6 +20,7 @@
     "mnw": "github:gerg-l/mnw",
     "ncro": "github:manic-systems/ncro",
     "nh": "github:nix-community/nh",
+    "nib": "github:manic-systems/nib",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
@@ -266,6 +267,15 @@
     "rev": "83dd54a7ca29ee8f3fe3076fe76fd3cb061bdcdf",
     "narHash": "sha256-nWhle4awlRLpZNuRTjfIQrbaALmeZ+gGRRwyj3sxkvU=",
     "lastModified": 1796923519,
+    "public": true
+  },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "81ddea653dffb2c2c187206ba8b16512e58865e0",
+    "narHash": "sha256-UHbblqZYRVKjMI+ZXCaznFWn+6w0WcLipYdhZ8DdVag=",
+    "lastModified": 1798019963,
     "public": true
   },
   "nix-secrets": {
