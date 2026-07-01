@@ -1,6 +1,6 @@
 use std::{any, convert::identity, future::Future as _, panic::AssertUnwindSafe, pin::Pin, task::Poll};
 
-use misstep::{Report, ResultExt as _, report};
+use misstep::{Report, Result, ResultExt as _, report};
 use smol::{
   Task,
   channel::{Sender, unbounded},
@@ -13,7 +13,7 @@ use crate::{
   runtime::{Handle, Io, Subsystem},
 };
 
-type Worker = Task<misstep::Result<!>>;
+type Worker = Task<Result<!>>;
 
 pub struct Supervisor(Vec<Worker>);
 

@@ -1,5 +1,6 @@
 use std::{error::Error, fmt, future::Future, mem};
 
+use misstep::Result;
 use smol::{
   channel::{Receiver, RecvError, Sender, TrySendError, bounded},
   future,
@@ -11,7 +12,7 @@ pub trait Subsystem: Sized + 'static {
   type Event: Into<Event> + Send + 'static;
   type Command: Send + 'static;
 
-  fn run(io: Io<Self>) -> impl Future<Output = misstep::Result<!>> + Send;
+  fn run(io: Io<Self>) -> impl Future<Output = Result<!>> + Send;
 }
 
 #[derive(Debug)]
@@ -33,7 +34,7 @@ impl From<RecvError> for Closed {
 
 impl fmt::Display for Closed {
   #[inline]
-  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+  fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
     f.write_str("channel closed")
   }
 }

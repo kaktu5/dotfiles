@@ -50,12 +50,12 @@ struct Ticker {
 }
 
 impl Ticker {
-  fn new() -> io::Result<Self> {
+  fn new() -> Result<Self, io::Error> {
     let fd = timerfd_create(TimerfdClockId::Realtime, TimerfdFlags::NONBLOCK | TimerfdFlags::CLOEXEC)?;
     Ok(Self { timer: Async::new(fd)? })
   }
 
-  fn arm(&self) -> io::Result<()> {
+  fn arm(&self) -> Result<(), io::Error> {
     let next = (Timestamp::now().as_second().div_euclid(60) + 1) * 60;
 
     timerfd_settime(
@@ -72,7 +72,7 @@ impl Ticker {
     Ok(())
   }
 
-  async fn wait(&self) -> io::Result<()> {
+  async fn wait(&self) -> Result<(), io::Error> {
     let read = self
       .timer
       .read_with(|fd| rustix_io::read(fd, &mut [0_u8; 8]).map_err(io::Error::from))
