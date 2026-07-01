@@ -119,7 +119,7 @@ inputs = {
       tag = "v{version}",
       url = "github:stevearc/conform.nvim",
     },
-    nvim-colorizer-lua.url = "github:norcalli/nvim-colorizer.lua",
+    nvim-colorizer-lua.url = "github:catgoose/nvim-colorizer.lua",
     nvim-lint.url = "github:mfussenegger/nvim-lint",
     telescope-nvim = {
       tag = "v{version}",

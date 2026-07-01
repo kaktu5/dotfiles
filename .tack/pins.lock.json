@@ -23,7 +23,7 @@
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
-    "nvim-colorizer-lua": "github:norcalli/nvim-colorizer.lua",
+    "nvim-colorizer-lua": "github:catgoose/nvim-colorizer.lua",
     "nvim-lint": "github:mfussenegger/nvim-lint",
     "nvim-web-devicons": "github:nvim-tree/nvim-web-devicons",
     "obsidian-bases-tasks": "git+https://oak.radicle.garden/z4FC12ufxa84RxepxeNMXm5PJUycy.git",
@@ -322,14 +322,14 @@
   },
   "nvim-colorizer-lua": {
     "type": "github",
-    "owner": "norcalli",
+    "owner": "catgoose",
     "repo": "nvim-colorizer.lua",
-    "rev": "a065833f35a3a7cc3ef137ac88b5381da2ba302e",
-    "narHash": "sha256-gjO89Sx335PqVgceM9DBfcVozNjovC8KML1OZCRNMGw=",
-    "lastModified": 1715313687,
+    "rev": "72a05f62c52241bc7441c820eb53946f92b2e6a4",
+    "narHash": "sha256-hdnk816SBKWD/Ula4hjQ3o14I3+fBmEengfo72S4+8U=",
+    "lastModified": 1784034364,
     "archive": {
-      "hash": "sha256-VbKdf8d/YkimXDptepBTGCLgMeLMEdGZrnmoPFpp750=",
-      "outHash": "sha256-pfAjdcjMsGp/JJawV6Le3ONhU9cb9Kz5ARgDIPxYdsU="
+      "hash": "sha256-szMynkBrxQbxcM9tRCmqtJboaDkAcfk2OZtZwyD82Zs=",
+      "outHash": "sha256-SI2/E5bs0wGzE32NoTnTYqWUglxSll5TOffDcS1q2AQ="
     },
     "public": true
   },
