@@ -296,10 +296,17 @@
     "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
     "lastModified": 1796840808,
     "patched": {
-      "path": "/nix/store/dmns4jv9a857rnb7kj48pvm8r47zddkk-source",
-      "narHash": "sha256-nFGJn9F3avYTRi5afCP3zDKJdCGDR++yzbGZzC/DAdk=",
+      "path": "/nix/store/6vkjq1q8q70vhpkgmbk8f400z8jk5cr6-source",
+      "narHash": "sha256-gPa4jhcltalx4Afy1Hu95VY+T0sIdrXY2ojw2k0+y9Y=",
       "lastModified": 1796840808,
       "patches": [
+        {
+          "source": "github:nixos/nixpkgs/pull/538852",
+          "url": "https://github.com/nixos/nixpkgs/pull/538852",
+          "file": "patches/nixpkgs/pr-538852.patch",
+          "sha256": "1f9284515d66cab8cd5c129ccf3b95b5bc948b78d2f5681409d95d92a1ed2b3c",
+          "head": "5aa970298730491826e16db4527b22a84a54b9e7"
+        },
         {
           "source": "github:nixos/nixpkgs/pull/562711",
           "url": "https://github.com/nixos/nixpkgs/pull/562711",
@@ -308,7 +315,7 @@
           "head": "e45a37f19309f3d76b742075fb815376444437f4"
         }
       ],
-      "diff": "0f89c3a7630f2719b49f85bcd5c891cb5138d103758b716dbf347540075fa67d"
+      "diff": "024443629d7ecb95b19be870d061ef5269e03c83128acd7e90b07e14a85b560f"
     }
   },
   "nvim-colorizer-lua": {
