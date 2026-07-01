@@ -12,8 +12,8 @@
 
   mkSpecialArgs = system: let
     flake = self;
-    flake' = flake // {packages = flake.packages.${system};};
-    inputs' = inputs |> selectSystem system ["legacyPackages" "packages"];
+    flake' = self // {packages = flake.packages.${system};};
+    inputs' = inputs |> selectSystem system ["packages"];
   in {inherit flake flake' inputs inputs' lib;};
 
   hostsPath = ../hosts;

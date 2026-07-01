@@ -1,15 +1,16 @@
 {
   config,
-  flake,
+  flake',
   lib,
   pkgs,
   ...
 }: let
+  inherit (flake'.packages) quickshell-config;
   inherit (lib.kkts.systemd) mkGraphicalTargetService;
   inherit (lib.meta) getExe;
-  inherit (pkgs) callPackage quickshell;
+  inherit (pkgs) quickshell;
 
-  quickshellConfig = callPackage (flake + /components/quickshell-config/package.nix) {
+  quickshellConfig = quickshell-config.override {
     inherit (config.kkts) theme;
     inherit (config.kkts.hardware) monitors;
   };

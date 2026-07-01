@@ -1,8 +1,10 @@
 {
+  flake',
   inputs',
   lib,
   pkgs,
 }: let
+  inherit (flake') packages;
   inherit (inputs'.alejandra.overlays.default pkgs {}) alejandra;
   inherit (inputs'.fenix.packages.latest) rustfmt;
   inherit (inputs'.nh.packages) nh;
@@ -14,6 +16,8 @@
 in
   mkShell {
     name = "dotfiles-devshell";
+
+    inputsFrom = [packages.layershell];
 
     env = {
       NH_FLAKE = "/var/home/dotfiles";
@@ -30,6 +34,7 @@ in
 
       # rust
       inherit rustfmt;
+      # TODO: rust 1.100
       # inherit (pkgs) cargo clippy rust-analyzer rustc;
       inherit (pkgs) rust-analyzer;
       inherit (pkgs.rustPackages_1_100) cargo clippy rustc;
