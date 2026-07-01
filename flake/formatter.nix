@@ -22,9 +22,9 @@ in
     text = ''
       fd "$@" -t f -e lua -X stylua
       fd "$@" -t f -e md -X mdformat
-      fd "$@" -t f -e nix -E .tack/default.nix -X alejandra --quiet 
+      fd "$@" -t f -e nix -E .tack/default.nix -X alejandra --quiet
       fd "$@" -t f -e qml -E Config.qml -x qmlformat --inplace
       fd "$@" -t f -e rs -X rustfmt
-      fd "$@" -t f -e toml -X tombi format
+      fd "$@" -t f -e toml -X tombi format --quiet
     '';
   }
