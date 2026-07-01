@@ -20,7 +20,6 @@ in
       NH_NO_CHECKS = "1";
       NIX_SECRETS_NIX_EVAL_COMMAND = "${getExe' lix "nix-instantiate"} --eval --raw --expr '{{input}}'";
       NIX_SECRETS_STORAGE_PATH = "/var/home/dotfiles/secrets";
-      QS_CONFIG_PATH = "/var/home/dotfiles/components/quickshell-config";
       TACK_NIX_CONF_TOKENS = "1";
     };
 
