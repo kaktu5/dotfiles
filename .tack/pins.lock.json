@@ -41,9 +41,9 @@
     "type": "github",
     "owner": "kamadorueda",
     "repo": "alejandra",
-    "rev": "f9bccc84bf452c470020eea1da3f18e766e9dd32",
-    "narHash": "sha256-Uj3Fh18EyGYDsOkJZk3KZ6yNW3gM1Ab109o4PCT3vQw=",
-    "lastModified": 1797621702,
+    "rev": "ca59c1448f2629c2950beb9d5aedd86b3039f665",
+    "narHash": "sha256-CJO2R6hQXqkFpcwoIhQvyVaXXmZ/gxWg+4fG+FW5h64=",
+    "lastModified": 1797714954,
     "public": true
   },
   "blink-indent": {
@@ -149,9 +149,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "3189ba8a6bbdaf19c2cf99b972e4680e8655beda",
-    "narHash": "sha256-ZgJz5AD6STjIQJTVe7MnEJkpyx2/gjllHXcUP2Btsvc=",
-    "lastModified": 1797680641,
+    "rev": "2fc69d738d83bb152abe53341709d49952ab45d5",
+    "narHash": "sha256-JqUYy8/hjsHZw/HnCyY3TcjUrsUdadkoZ2YZ3ap54ZA=",
+    "lastModified": 1797864182,
     "public": true
   },
   "fidget-nvim": {
@@ -173,27 +173,28 @@
     "type": "github",
     "owner": "amaanq",
     "repo": "helium-flake",
-    "rev": "70ed328de3feb2c209d638150d77ede1f112e322",
-    "narHash": "sha256-8vOma/HVzi8mRvEIDxeAXYA4htcblkP/upiNOb0FeYQ=",
-    "lastModified": 1797639871,
+    "rev": "f58b0dc0c9992b3221124fc5216e05e8ca0e420c",
+    "narHash": "sha256-zPakfVd5gYHDEdW4VhDPxrS8ElPaA7fSk5qnPjEyH8A=",
+    "lastModified": 1797855445,
     "public": true
   },
   "hjem": {
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "c16b1c02a27e93e6102c2b4814c521bc5127c652",
-    "narHash": "sha256-Np6rVRWsKrhy4C3B97fC1Ru7dQ7I7QHRWbiB+uVxj60=",
-    "lastModified": 1797214812,
+    "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
+    "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
+    "lastModified": 1797908924,
     "public": true
   },
   "lanzaboote": {
     "type": "github",
     "owner": "nix-community",
     "repo": "lanzaboote",
-    "rev": "69c7f74b872aae4f360bdd0050106e0fddfed7aa",
-    "narHash": "sha256-Yb47Gb1KlSGsedQuAqdDz/NNr9goz9PI+uCBDybN9Cs=",
-    "lastModified": 1794657966
+    "rev": "32be3649fde43e3d0fb8b3af9be6c4e9748f96db",
+    "narHash": "sha256-Ci5QAo6LvryVDywgBlRo+aju98Dt/M+FpfQ5dsBlz18=",
+    "lastModified": 1797867218,
+    "public": true
   },
   "license-list-data": {
     "type": "github",
@@ -212,9 +213,9 @@
     "type": "git",
     "url": "https://git.lix.systems/lix-project/lix",
     "ref": "HEAD",
-    "rev": "42bb3193a8177a4364ce44536bd952175103f81f",
-    "narHash": "sha256-FhviUFLAHYDV39YsZ9Ph6qyq1ocyXc3gIddFDtBD4s4=",
-    "lastModified": 1797615447
+    "rev": "12518ac9d2cb4921435e8806918aa127edec9e90",
+    "narHash": "sha256-xpL/EhbPXUVId07hoQZM4U5rm+KIUuvJR5uWbhY7kNg=",
+    "lastModified": 1797794639
   },
   "lz-n": {
     "type": "github",
@@ -370,22 +371,22 @@
     "type": "github",
     "owner": "sjhgvr",
     "repo": "oisd",
-    "rev": "db0593f4fff888fe529fd9bf1bd296c599415ed5",
-    "narHash": "sha256-a3aS89if2cD/xrkPM8lZN8LcKQZb2JRN4s9VFe8KkIM=",
-    "lastModified": 1797685979,
+    "rev": "0a8cc084db2cd5f96bc776fb7ba4a369dc6ca7f4",
+    "narHash": "sha256-wB35SVX1nm20GcZVoyDLNgBolM8XBpqpeBtarJjqAVQ=",
+    "lastModified": 1797939084,
     "archive": {
-      "hash": "sha256-NL5tgJgV7CnfJuRhIRbYfZfRk+ZBCMzwotC3IkYcYx4=",
-      "outHash": "sha256-/hVmS8PRHbCEC17n5o3M26VY/+310XpOVuTAaiPLwhE="
+      "hash": "sha256-R4cu4lWAqwaX/ujoHzf47UktOZy57gsZBMxRUeZ2K3Y=",
+      "outHash": "sha256-Z0zs7PNxvd1W2cUaLECDYlHBRV49jGI9xlNA9rxu3JQ="
     },
     "public": true
   },
   "osu-bin": {
     "type": "fixed",
-    "url": "https://github.com/ppy/osu/releases/download/2026.1219.1-tachyon/osu.AppImage",
-    "sha256": "sha256-AcZ7BizE6IAhHAy3mCkCQLSxDRtAy/XfBGQhiWlO/fk=",
+    "url": "https://github.com/ppy/osu/releases/download/2026.1222.0-tachyon/osu.AppImage",
+    "sha256": "sha256-kX3/vKZzLTykx7TI20HCi7Mkh55/Y3+aOjnSdDzGkfU=",
     "unpack": "file",
-    "tag": "2026.1219.1-tachyon",
-    "version": "2026.1219.1"
+    "tag": "2026.1222.0-tachyon",
+    "version": "2026.1222.0"
   },
   "oxocarbon-nvim": {
     "type": "github",
@@ -461,16 +462,16 @@
     "type": "github",
     "owner": "chomosuke",
     "repo": "typst-preview.nvim",
-    "rev": "1c2e19486397be1c580b560fc50ee36abe329c46",
-    "narHash": "sha256-UTugVfydwGTmf5RomQ0R72Yf6fSz8gGeY/fg51qW454=",
-    "lastModified": 1784044626,
+    "rev": "b231e0e318378782b210ab57aaf7d81d3b0eea12",
+    "narHash": "sha256-lHiUXKHmQYZeL9UwYSCv9diUsM0r9jLGCzhbdVXbuT8=",
+    "lastModified": 1794680304,
     "archive": {
-      "hash": "sha256-eq303+h0Xq2dD0PlPnftr4Fxr2TQ1TJsA7nBnTPrX68=",
-      "outHash": "sha256-T+U7oWCM9MA4NaR7bdHD0mae9obUouMV8tdSReJBah8="
+      "hash": "sha256-NX/n/pmm88z/xsB6jQMW8B2TAbo2pPaxpSEalSQ/nBE=",
+      "outHash": "sha256-Bhr8E7ULSbpM1IT7yx+VOA2YU7DFJtVr6p3St7QyArk="
     },
     "public": true,
-    "tag": "v1.6.0",
-    "version": "1.6.0"
+    "tag": "v1.6.1",
+    "version": "1.6.1"
   },
   "xdg-utils-nu": {
     "type": "github",
