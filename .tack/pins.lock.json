@@ -26,7 +26,7 @@
     "nvim-colorizer-lua": "github:norcalli/nvim-colorizer.lua",
     "nvim-lint": "github:mfussenegger/nvim-lint",
     "nvim-web-devicons": "github:nvim-tree/nvim-web-devicons",
-    "obsidian-bases-tasks": "git+https://rosa.radicle.network/z4FC12ufxa84RxepxeNMXm5PJUycy.git",
+    "obsidian-bases-tasks": "git+https://oak.radicle.garden/z4FC12ufxa84RxepxeNMXm5PJUycy.git",
     "oisd": "github:sjhgvr/oisd",
     "osu-bin": "https://github.com/ppy/osu/releases/download/{tag}/osu.AppImage",
     "oxocarbon-nvim": "github:nyoom-engineering/oxocarbon.nvim",
@@ -41,9 +41,9 @@
     "type": "github",
     "owner": "kamadorueda",
     "repo": "alejandra",
-    "rev": "ca59c1448f2629c2950beb9d5aedd86b3039f665",
-    "narHash": "sha256-CJO2R6hQXqkFpcwoIhQvyVaXXmZ/gxWg+4fG+FW5h64=",
-    "lastModified": 1797714954,
+    "rev": "b1c00033cd3eb95d024a2cd7da0d036a7455af7e",
+    "narHash": "sha256-DWbAW+tvLz+xm9K5s54JTi0LbTuTNEsnluZXYCAVYpE=",
+    "lastModified": 1797963067,
     "public": true
   },
   "blink-indent": {
@@ -92,9 +92,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "cade",
-    "rev": "caa3270be0f682d6a5518155c280e493a4e327af",
-    "narHash": "sha256-UolrJLzJ4V/rM19fcsq6pra86emS5S+y7Ilh5AIGh6Q=",
-    "lastModified": 1797412638,
+    "rev": "52dfcdb496a54331feaf6bbd6d51a21a907a2d43",
+    "narHash": "sha256-as1rWuUWazYZ3j2KMenybq2WhAbW8rTuloSJ7vIj8I0=",
+    "lastModified": 1798017362,
     "public": true
   },
   "canola-nvim": {
@@ -149,9 +149,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "2fc69d738d83bb152abe53341709d49952ab45d5",
-    "narHash": "sha256-JqUYy8/hjsHZw/HnCyY3TcjUrsUdadkoZ2YZ3ap54ZA=",
-    "lastModified": 1797864182,
+    "rev": "757b2ac18143970ba45009f8d809ea76bcc59f10",
+    "narHash": "sha256-WL2OgzSqwHhEZ4HJlI2k4GCI8+ibVhZ8uygg5vvNmo0=",
+    "lastModified": 1797947096,
     "public": true
   },
   "fidget-nvim": {
@@ -191,9 +191,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "lanzaboote",
-    "rev": "32be3649fde43e3d0fb8b3af9be6c4e9748f96db",
-    "narHash": "sha256-Ci5QAo6LvryVDywgBlRo+aju98Dt/M+FpfQ5dsBlz18=",
-    "lastModified": 1797867218,
+    "rev": "0780d2a09dc4b658c0a18194533eea1458a18e9a",
+    "narHash": "sha256-8A1nNzhiSSPnWYsQ56PP+N3tlScZNPmRMj/E1y8bkTo=",
+    "lastModified": 1797969804,
     "public": true
   },
   "license-list-data": {
@@ -213,9 +213,9 @@
     "type": "git",
     "url": "https://git.lix.systems/lix-project/lix",
     "ref": "HEAD",
-    "rev": "12518ac9d2cb4921435e8806918aa127edec9e90",
-    "narHash": "sha256-xpL/EhbPXUVId07hoQZM4U5rm+KIUuvJR5uWbhY7kNg=",
-    "lastModified": 1797794639
+    "rev": "0553241dccd27617a80c7f0a963703c83d17fe2f",
+    "narHash": "sha256-748KwviTnpmxWaHrEs+N9W6OW8Bt8cCz9Ft6r8/xxPw=",
+    "lastModified": 1797979649
   },
   "lz-n": {
     "type": "github",
@@ -254,9 +254,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "ncro",
-    "rev": "36ac0cf849fd88c965d03a0a5359c95e222609e3",
-    "narHash": "sha256-1DxQEE8/Oz1kXK/0/KzMOiic5qoXS31smFMggvhwYUM=",
-    "lastModified": 1797198213,
+    "rev": "9ea6ee834ae43b96c29c4d9fc93fa6516100318e",
+    "narHash": "sha256-7uQTN40Qap6ta7Yhj2VTCM+POIYOrnqxpReW7p7WA8w=",
+    "lastModified": 1797997532,
     "public": true
   },
   "nh": {
@@ -272,9 +272,9 @@
     "type": "github",
     "owner": "unnamed-systems",
     "repo": "nix-secrets",
-    "rev": "7f59b79da8cba39b8b61d0e96d222ad1d721924d",
-    "narHash": "sha256-SNC/EQEOoc4WZL8T+H1Gam3t5uKOcoFQZtNUN6p5hNQ=",
-    "lastModified": 1797669279,
+    "rev": "e8e02651dff7cf8579bdfcb6d1fccd7692b84948",
+    "narHash": "sha256-kYRS/WYy1womMe8i/w/CkCmxIq+8RnGkAzi4WAnzSTM=",
+    "lastModified": 1797969474,
     "public": true
   },
   "nixos-core": {
@@ -361,7 +361,7 @@
   },
   "obsidian-bases-tasks": {
     "type": "git",
-    "url": "https://rosa.radicle.network/z4FC12ufxa84RxepxeNMXm5PJUycy.git",
+    "url": "https://oak.radicle.garden/z4FC12ufxa84RxepxeNMXm5PJUycy.git",
     "ref": "HEAD",
     "rev": "5d5598e578784eddf8be12932b9cfd5e5f60cfaa",
     "narHash": "sha256-mLEg5Ifmzx7fbfT3vp6TEdr1W0biuY59TEibc9+x5ig=",
@@ -371,22 +371,22 @@
     "type": "github",
     "owner": "sjhgvr",
     "repo": "oisd",
-    "rev": "0a8cc084db2cd5f96bc776fb7ba4a369dc6ca7f4",
-    "narHash": "sha256-wB35SVX1nm20GcZVoyDLNgBolM8XBpqpeBtarJjqAVQ=",
-    "lastModified": 1797939084,
+    "rev": "a93b6810d41819cdb2802cc7f936b7e01e41f4e9",
+    "narHash": "sha256-0BslCVSnBifhzTf3qfo/dWTkdiXVrNym0acjgifz2Dc=",
+    "lastModified": 1798035001,
     "archive": {
-      "hash": "sha256-R4cu4lWAqwaX/ujoHzf47UktOZy57gsZBMxRUeZ2K3Y=",
-      "outHash": "sha256-Z0zs7PNxvd1W2cUaLECDYlHBRV49jGI9xlNA9rxu3JQ="
+      "hash": "sha256-fPfzn++N4sQWmrhOueTeDH2jz30R/RAVVfMXGt0nnJE=",
+      "outHash": "sha256-idzVKSVEk+ggQXdLwg8ZwH0UhTSBYP698XdCLXepokI="
     },
     "public": true
   },
   "osu-bin": {
     "type": "fixed",
-    "url": "https://github.com/ppy/osu/releases/download/2026.1222.0-tachyon/osu.AppImage",
-    "sha256": "sha256-kX3/vKZzLTykx7TI20HCi7Mkh55/Y3+aOjnSdDzGkfU=",
+    "url": "https://github.com/ppy/osu/releases/download/2026.1223.1-lazer/osu.AppImage",
+    "sha256": "sha256-uDmFdTLuzgD3TICGO4f8knu4GDEsbgyJ2XXeD4PomT0=",
     "unpack": "file",
-    "tag": "2026.1222.0-tachyon",
-    "version": "2026.1222.0"
+    "tag": "2026.1223.1-lazer",
+    "version": "2026.1223.1"
   },
   "oxocarbon-nvim": {
     "type": "github",
