@@ -13,6 +13,10 @@
   inherit (lib.meta) getExe';
   inherit (pkgs) mkShell;
   inherit (pkgs.lixPackageSets.latest) lix;
+
+  selene = (pkgs.selene.overrideAttrs (old: {
+    cargoBuildFlags = old.cargoBuildFlags or [] ++ ["--features=lua52"];
+  })).override {robloxSupport = false;};
 in
   mkShell {
     name = "dotfiles-devshell";
@@ -28,6 +32,10 @@ in
     };
 
     packages = attrValues {
+      # lua
+      inherit selene;
+      inherit (pkgs) lua-language-server stylua;
+
       # nix
       inherit alejandra nh nix-secrets;
       inherit (pkgs) dix nixd tack;
