@@ -9,7 +9,13 @@
   inherit (lib.generators) mkKeyValueDefault mkValueStringDefault toKeyValue;
   inherit (lib.modules) mkIf;
   inherit (lib.trivial) isBool;
-  inherit (pkgs) mangohud;
+
+  package = pkgs.mangohud.override {
+    gamescopeSupport = false;
+    lowerBitnessSupport = false;
+    nvidiaSupport = false;
+    x11Support = false;
+  };
 
   generator = toKeyValue {
     mkKeyValue = mkKeyValueDefault {
@@ -25,7 +31,7 @@
   };
 in
   mkIf (gaming.enable && gaming.mangohud.enable) {
-    users.users.${userName}.packages = [mangohud];
+    users.users.${userName}.packages = [package];
 
     hjem.users.${userName}.xdg.config.files."MangoHud/MangoHud.conf" = {
       inherit generator;
