@@ -1,5 +1,6 @@
 {
   config,
+  flake',
   lib,
   pkgs,
   ...
@@ -7,6 +8,7 @@
   inherit (config.kkts.meta) userName;
   inherit (config.kkts.profiles) gaming;
   inherit (config.users.users.${userName}) home;
+  inherit (flake'.packages) unity-single-instance-fix;
   inherit (lib.generators) toJSON;
   inherit (lib.lists) singleton;
   inherit (lib.modules) mkIf;
@@ -50,8 +52,12 @@ in
       extraCompatPackages = [proton-ge-bin];
     };
 
-    hjem'.xdg.data.files."steam/.config/millennium/config.json" = {
-      generator = toJSON {};
-      value.misc.hasShownWelcomeModal = true;
+    hjem'.xdg.data.files = {
+      "steam/.config/millennium/config.json" = {
+        generator = toJSON {};
+        value.misc.hasShownWelcomeModal = true;
+      };
+
+      "steam/libunity-single-instance-fix.so".source = "${unity-single-instance-fix}/lib/libunity-single-instance-fix.so";
     };
   }
