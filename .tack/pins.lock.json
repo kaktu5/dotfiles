@@ -264,9 +264,9 @@
     "type": "github",
     "owner": "unnamed-systems",
     "repo": "nix-secrets",
-    "rev": "51e3684cc599d21203d97297de0b93cd9444629d",
-    "narHash": "sha256-oh4xtHfCTVc6IyfA0RgayvS1UaI9ZGmavv4vZ/erXPU=",
-    "lastModified": 1796758259,
+    "rev": "967083eef3f470a8588d7ae9823ffd201c7fb280",
+    "narHash": "sha256-YumIUEJJL8HdEde8go+ppNfDMTGF81KX4ICipBzhLKU=",
+    "lastModified": 1797076625,
     "public": true
   },
   "nixos-core": {
@@ -370,9 +370,9 @@
     "type": "github",
     "owner": "sjhgvr",
     "repo": "oisd",
-    "rev": "2feb4c0a92fdae7e1d3db34a43526c6b25f65ed3",
-    "narHash": "sha256-GfAdJ4p0koe4Ns0S1uWTetRaVuaKe3ZPv8AU3Otz4HY=",
-    "lastModified": 1797069930,
+    "rev": "1b2c8fb8e9a78d86092cb57e9ceb9a7828bb928f",
+    "narHash": "sha256-9zWeONQYWDAE3k1Y3P/p2bW3jXh+BnHEbrZLjlFlo84=",
+    "lastModified": 1797087937,
     "archive": {
       "hash": "sha256-W8viJPinpROwMZGzKplzlJVadfZG8Wqmjuni6U+uguA=",
       "outHash": "sha256-cJQwTJUvMtyy2lSx3i+ajgtmLM1EB7hGE+gK+QH1Dbs="
@@ -381,11 +381,11 @@
   },
   "osu-bin": {
     "type": "fixed",
-    "url": "https://github.com/ppy/osu/releases/download/2026.1204.0-tachyon/osu.AppImage",
-    "sha256": "sha256-dkgSwMvsuBu1tzdeXdgBJ27imvArxVYo9UDb0tc/DPM=",
+    "url": "https://github.com/ppy/osu/releases/download/2026.1211.1-tachyon/osu.AppImage",
+    "sha256": "sha256-AME9rmnjjZidCUU1+AKjrAXl/7uixSxlJ2ZBZFwo4+w=",
     "unpack": "file",
-    "tag": "2026.1204.0-tachyon",
-    "version": "2026.1204.0"
+    "tag": "2026.1211.1-tachyon",
+    "version": "2026.1211.1"
   },
   "override-utils": {
     "type": "github",
