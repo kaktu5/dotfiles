@@ -24,6 +24,7 @@ in
         local muted_pids = {}
 
         local function update_mutes(awin)
+          if not awin then return end
           for _, win in ipairs(hl.get_windows()) do
             if win.xdg_tag == "proton-game" then
               local should_be_muted = (win.pid ~= awin.pid)
