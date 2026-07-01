@@ -69,3 +69,4 @@ conform-nvim = { tag = "v{version}", url = "github:stevearc/conform.nvim" }
 nvim-colorizer-lua.url = "github:norcalli/nvim-colorizer.lua"
 nvim-lint.url = "github:mfussenegger/nvim-lint"
 telescope-nvim = { tag = "v{version}", url = "github:nvim-telescope/telescope.nvim" }
+typst-preview-nvim = { tag = "v{version}", url = "github:chomosuke/typst-preview.nvim" }

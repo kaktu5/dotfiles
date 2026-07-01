@@ -35,6 +35,7 @@
     "rustaceanvim": "github:mrcjkb/rustaceanvim",
     "space-mono": "github:googlefonts/spacemono",
     "telescope-nvim": "github:nvim-telescope/telescope.nvim",
+    "typst-preview-nvim": "github:chomosuke/typst-preview.nvim",
     "xdg-utils-nu": "github:manic-systems/xdg-utils.nu"
   },
   "affinity-nix": {

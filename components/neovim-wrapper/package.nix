@@ -6,6 +6,7 @@
   neovim-unwrapped,
   ripgrep,
   vimPlugins,
+  websocat,
 }: let
   inherit (lib.attrsets) filterAttrs listToAttrs mapAttrsToList;
   inherit (lib.fileset) toSource;
@@ -66,5 +67,5 @@ in
       optAttrs = pluginsIn "neovim-opt";
     };
 
-    extraBinPath = [fd ripgrep];
+    extraBinPath = [fd ripgrep websocat];
   }
