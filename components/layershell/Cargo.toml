@@ -15,6 +15,7 @@ iced = { git = "https://github.com/pop-os/iced", default-features = false, featu
   "winit"
 ] }
 jiff = { version = "1.0.2", default-features = false, features = ["perf-inline", "std", "tz-system", "tzdb-zoneinfo"] }
+konst = { version = "0.4.3", default-features = false }
 layershell-config.path = "crates/config"
 layershell-subsystems.path = "crates/subsystems"
 layershell-theme.path = "crates/theme"

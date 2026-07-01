@@ -6,6 +6,7 @@ license.workspace = true
 
 [dependencies]
 iced.workspace = true
+konst.workspace = true
 misstep.workspace = true
 serde.workspace = true
 toml.workspace = true

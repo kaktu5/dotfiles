@@ -5,10 +5,13 @@ mod ui;
 use std::path::PathBuf;
 
 use daemon::Daemon;
+use konst::option::unwrap_or;
 use layershell_config as config;
 use misstep::Result;
 use pound::Parse;
 use smol::channel;
+
+const VERSION: &str = unwrap_or!(option_env!("NIX_DRV_VERSION"), env!("CARGO_PKG_VERSION"));
 
 /// Wayland shell daemon
 #[derive(Parse)]
@@ -16,6 +19,7 @@ use smol::channel;
   clippy::doc_paragraphs_missing_punctuation,
   reason = "doc comments are rendered as `--help` text"
 )]
+#[pound(version = VERSION)]
 struct Args {
   /// Path to the TOML configuration file
   #[pound(long, env = "LAYERSHELL_CONFIG")]

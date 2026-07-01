@@ -32,7 +32,10 @@ in
     nativeBuildInputs = [clang pkg-config wild];
     buildInputs = [libx11 libxcb libxkbcommon vulkan-loader wayland];
 
-    env.RUSTFLAGS = "-Clinker=clang -Clink-arg=--ld-path=wild";
+    env = {
+      NIX_DRV_VERSION = finalAttrs.version;
+      RUSTFLAGS = "-Clinker=clang -Clink-arg=--ld-path=wild";
+    };
 
     doCheck = false;
 
