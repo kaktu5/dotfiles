@@ -32,6 +32,7 @@
     "override-utils": "github:gabriella439/override-utils",
     "oxocarbon-nvim": "github:nyoom-engineering/oxocarbon.nvim",
     "plenary-nvim": "github:nvim-lua/plenary.nvim",
+    "rustaceanvim": "github:mrcjkb/rustaceanvim",
     "space-mono": "github:googlefonts/spacemono",
     "telescope-nvim": "github:nvim-telescope/telescope.nvim",
     "xdg-utils-nu": "github:manic-systems/xdg-utils.nu"
@@ -373,8 +374,8 @@
     "narHash": "sha256-GfAdJ4p0koe4Ns0S1uWTetRaVuaKe3ZPv8AU3Otz4HY=",
     "lastModified": 1797069930,
     "archive": {
-      "hash": "sha256-Gh21wKlGoRDfF5O+IZPB4stSBJQ/V/QxJKZg0h96uZ4=",
-      "outHash": "sha256-wBI2gvjY7x6F+IdisUj+pj+U8wNA5/kc0EePPWVWPA8="
+      "hash": "sha256-W8viJPinpROwMZGzKplzlJVadfZG8Wqmjuni6U+uguA=",
+      "outHash": "sha256-cJQwTJUvMtyy2lSx3i+ajgtmLM1EB7hGE+gK+QH1Dbs="
     },
     "public": true
   },
@@ -430,6 +431,21 @@
     "rev": "b70538330f20adc9665afa2976471eb5b85ebd1f",
     "narHash": "sha256-J+4v+Olc/2mN/bSc9CuAQ/PB7c0w1mzDJK8JvS7rKmM=",
     "lastModified": 1794216702
+  },
+  "rustaceanvim": {
+    "type": "github",
+    "owner": "mrcjkb",
+    "repo": "rustaceanvim",
+    "rev": "f1039ea55136c9994624f4f7c9c4aa1cb3e613e8",
+    "narHash": "sha256-lW6bCITD+yRZ636R72LzzwAUdGITfJ+NVRm6kjHLYHQ=",
+    "lastModified": 1797027697,
+    "archive": {
+      "hash": "sha256-Le8Mi0JapxXJ/Mu20nVhG0DnF1SVH/6AOALCRzgZq+s=",
+      "outHash": "sha256-BcI5r7nOffw0jX4rUG7iDAgoZi7ESsdrwlaX2Iry3hI="
+    },
+    "public": true,
+    "tag": "v9.2.3",
+    "version": "9.2.3"
   },
   "space-mono": {
     "type": "github",

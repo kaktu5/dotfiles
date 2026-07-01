@@ -5,7 +5,6 @@ vim.lsp.config("*", {
 vim.lsp.enable({
   "lua_ls",
   "nixd",
-  "rust_analyzer",
   "tinymist",
   "tombi",
 })

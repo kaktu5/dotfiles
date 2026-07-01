@@ -61,6 +61,7 @@ lz-n = { tag = "v{version}", url = "github:lumen-oss/lz.n" }
 nvim-web-devicons.url = "github:nvim-tree/nvim-web-devicons"
 oxocarbon-nvim.url = "github:nyoom-engineering/oxocarbon.nvim"
 plenary-nvim = { tag = "v{version}", url = "github:nvim-lua/plenary.nvim" }
+rustaceanvim = { tag = "v{version}", url = "github:mrcjkb/rustaceanvim" }
 
 [inputs.neovim-opt]
 blink-indent = { tag = "v{version}", url = "github:saghen/blink.indent" }
