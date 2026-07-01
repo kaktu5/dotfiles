@@ -1,0 +1,8 @@
+!/.cargo/config.toml
+
+!/crates/**/*.rs
+!/crates/**/*.toml
+
+!/Cargo.lock
+!/Cargo.toml
+!/package.nix

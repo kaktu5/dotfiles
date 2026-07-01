@@ -1,0 +1,22 @@
+[package]
+name = "layershell"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+iced.workspace = true
+jiff.workspace = true
+layershell-config.workspace = true
+layershell-subsystems.workspace = true
+layershell-theme.workspace = true
+misstep.workspace = true
+pound.workspace = true
+rustix.workspace = true
+serde.workspace = true
+smol.workspace = true
+toml.workspace = true
+wayland-client.workspace = true
+
+[lints]
+workspace = true

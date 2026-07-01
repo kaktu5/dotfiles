@@ -4,6 +4,6 @@ toml-version = "v1.0.0"
 line-width = 120
 
 [[schemas]]
-toml-version = "v1.0.0"
 path = "tombi://www.schemastore.org/cargo.json"
 include = ["Cargo.toml"]
+toml-version = "v1.0.0"

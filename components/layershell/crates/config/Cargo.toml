@@ -1,0 +1,14 @@
+[package]
+name = "layershell-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+iced.workspace = true
+misstep.workspace = true
+serde.workspace = true
+toml.workspace = true
+
+[lints]
+workspace = true

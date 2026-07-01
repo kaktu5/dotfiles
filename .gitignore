@@ -30,6 +30,7 @@
 
 !/.cade
 !/.clippy.toml
+!/.editorconfig
 !/.gitattributes
 !/.mdformat.toml
 !/.qmlformat.ini
