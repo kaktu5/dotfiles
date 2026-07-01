@@ -1,6 +1,5 @@
 {
   "$declared": {
-    "affinity-nix": "github:mrshmllow/affinity-nix",
     "alejandra": "github:kamadorueda/alejandra",
     "blink-indent": "github:saghen/blink.indent",
     "blink-lib": "github:saghen/blink.lib",
@@ -15,7 +14,7 @@
     "hjem": "github:feel-co/hjem",
     "lanzaboote": "github:nix-community/lanzaboote",
     "license-list-data": "github:spdx/license-list-data",
-    "lix": "https://git.lix.systems/lix-project/lix/archive/main.tar.gz",
+    "lix": "git+https://git.lix.systems/lix-project/lix",
     "lz-n": "github:lumen-oss/lz.n",
     "microvm-nix": "github:microvm-nix/microvm.nix",
     "mnw": "github:gerg-l/mnw",
@@ -30,7 +29,6 @@
     "obsidian-bases-tasks": "git+https://rosa.radicle.network/z4FC12ufxa84RxepxeNMXm5PJUycy.git",
     "oisd": "github:sjhgvr/oisd",
     "osu-bin": "https://github.com/ppy/osu/releases/download/{tag}/osu.AppImage",
-    "override-utils": "github:gabriella439/override-utils",
     "oxocarbon-nvim": "github:nyoom-engineering/oxocarbon.nvim",
     "plenary-nvim": "github:nvim-lua/plenary.nvim",
     "rustaceanvim": "github:mrcjkb/rustaceanvim",
@@ -38,15 +36,6 @@
     "telescope-nvim": "github:nvim-telescope/telescope.nvim",
     "typst-preview-nvim": "github:chomosuke/typst-preview.nvim",
     "xdg-utils-nu": "github:manic-systems/xdg-utils.nu"
-  },
-  "affinity-nix": {
-    "type": "github",
-    "owner": "mrshmllow",
-    "repo": "affinity-nix",
-    "rev": "a60396dd5056bd222394feabafaf22e7f8cea394",
-    "narHash": "sha256-589F5Wbrso/AW/xkd/0N/xFOw7aR332cpY4nc1RF2vo=",
-    "lastModified": 1797631829,
-    "public": true
   },
   "alejandra": {
     "type": "github",
@@ -136,6 +125,14 @@
     "tag": "v9.1.0",
     "version": "9.1.0"
   },
+  "crane": {
+    "type": "github",
+    "owner": "ipetkov",
+    "repo": "crane",
+    "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+    "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+    "lastModified": 1796168165
+  },
   "dnscrypt-settings": {
     "type": "github",
     "owner": "quad9dns",
@@ -152,9 +149,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "921b377ea827e224bf2b590aabcd2c13fca0e744",
-    "narHash": "sha256-Fr6SIBi9wFWXQQyuuZhwBDgC2AM4iIvbANyMtkPq9/U=",
-    "lastModified": 1797511324,
+    "rev": "3189ba8a6bbdaf19c2cf99b972e4680e8655beda",
+    "narHash": "sha256-ZgJz5AD6STjIQJTVe7MnEJkpyx2/gjllHXcUP2Btsvc=",
+    "lastModified": 1797680641,
     "public": true
   },
   "fidget-nvim": {
@@ -212,10 +209,12 @@
     "public": true
   },
   "lix": {
-    "type": "tarball",
-    "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/42bb3193a8177a4364ce44536bd952175103f81f.tar.gz?rev=42bb3193a8177a4364ce44536bd952175103f81f",
+    "type": "git",
+    "url": "https://git.lix.systems/lix-project/lix",
+    "ref": "HEAD",
+    "rev": "42bb3193a8177a4364ce44536bd952175103f81f",
     "narHash": "sha256-FhviUFLAHYDV39YsZ9Ph6qyq1ocyXc3gIddFDtBD4s4=",
-    "lastModified": 1797625088
+    "lastModified": 1797615447
   },
   "lz-n": {
     "type": "github",
@@ -371,12 +370,12 @@
     "type": "github",
     "owner": "sjhgvr",
     "repo": "oisd",
-    "rev": "ed729a56c5c13514e1547e07f7826e6668a1cefc",
-    "narHash": "sha256-UEFuCC3+to+xtD6dD5aoUD6NNrRqeTLiKM+CB5lMuAs=",
-    "lastModified": 1797674944,
+    "rev": "db0593f4fff888fe529fd9bf1bd296c599415ed5",
+    "narHash": "sha256-a3aS89if2cD/xrkPM8lZN8LcKQZb2JRN4s9VFe8KkIM=",
+    "lastModified": 1797685979,
     "archive": {
-      "hash": "sha256-shiiYVsppFK72nnRMfLA4t84wcL9p42gSKieYKnjOdg=",
-      "outHash": "sha256-Y3BToHSc38UUqveDqfAdgJxpAn9YfRlkHhb9nSWylmo="
+      "hash": "sha256-NL5tgJgV7CnfJuRhIRbYfZfRk+ZBCMzwotC3IkYcYx4=",
+      "outHash": "sha256-/hVmS8PRHbCEC17n5o3M26VY/+310XpOVuTAaiPLwhE="
     },
     "public": true
   },
@@ -387,15 +386,6 @@
     "unpack": "file",
     "tag": "2026.1219.1-tachyon",
     "version": "2026.1219.1"
-  },
-  "override-utils": {
-    "type": "github",
-    "owner": "gabriella439",
-    "repo": "override-utils",
-    "rev": "f3ca0b0c06c3ab84ba7ff5e1e55a051aef6ce2ff",
-    "narHash": "sha256-SdyE3SCo3J1z54e1XD5Ng0GlIgIIhzd38dijYnq+mJ8=",
-    "lastModified": 1782400013,
-    "public": true
   },
   "oxocarbon-nvim": {
     "type": "github",
@@ -424,14 +414,6 @@
     "public": true,
     "tag": "v0.1.4",
     "version": "0.1.4"
-  },
-  "rust-overlay": {
-    "type": "github",
-    "owner": "oxalica",
-    "repo": "rust-overlay",
-    "rev": "19e0e6c951a7a8a7d3232c64e58d26b89df44c60",
-    "narHash": "sha256-0psEeQjs1g9oWQ6eVVGlCom+X3/uHyr6jSMyHVU57u8=",
-    "lastModified": 1793870170
   },
   "rustaceanvim": {
     "type": "github",
