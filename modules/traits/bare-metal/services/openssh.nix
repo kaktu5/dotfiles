@@ -7,6 +7,7 @@
   inherit (config.kkts.meta) userName;
   inherit (config.kkts.persistence) store;
   inherit (lib.lists) singleton;
+  inherit (lib.modules) mkForce;
 in {
   user'.openssh.authorizedKeys.keys = [
     keys.users.${userName}
@@ -52,4 +53,6 @@ in {
       type = "ed25519";
     };
   };
+
+  systemd.tmpfiles.settings.ssh-root-provision = mkForce {};
 }
