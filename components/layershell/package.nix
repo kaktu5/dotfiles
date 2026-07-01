@@ -11,17 +11,13 @@
   wayland,
   wild,
   makeRustPlatform,
-  rustPackages_1_100,
 }: let
   inherit (lib.fileset) toSource unions;
   inherit (lib.kkts.versions) unstableVersion;
   inherit (rustPlatform) buildRustPackage;
   inherit (self) lastModified;
 in
-  # TODO: rust 1.100
-  (makeRustPlatform {
-    inherit (rustPackages_1_100) cargo rustc;
-  }).buildRustPackage (finalAttrs: {
+  buildRustPackage (finalAttrs: {
     pname = "layershell";
     version = unstableVersion lastModified;
 

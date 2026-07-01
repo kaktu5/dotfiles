@@ -14,6 +14,8 @@
   inherit (pkgs) mkShell;
   inherit (pkgs.lixPackageSets.latest) lix;
 
+  nib = inputs'.nib.packages.default;
+
   selene = (pkgs.selene.overrideAttrs (old: {
     cargoBuildFlags = old.cargoBuildFlags or [] ++ ["--features=lua52"];
   })).override {robloxSupport = false;};
@@ -41,15 +43,12 @@ in
       inherit (pkgs) lua-language-server stylua;
 
       # nix
-      inherit alejandra nh nix-secrets tack;
-      inherit (pkgs) dix nixd;
+      inherit alejandra nh nib nix-secrets tack;
+      inherit (pkgs) dix;
 
       # rust
       inherit rustfmt;
-      # TODO: rust 1.100
-      # inherit (pkgs) cargo clippy rust-analyzer rustc;
-      inherit (pkgs) rust-analyzer;
-      inherit (pkgs.rustPackages_1_100) cargo clippy rustc;
+      inherit (pkgs) cargo clippy rust-analyzer rustc;
 
       # toml
       inherit (pkgs) tombi;
