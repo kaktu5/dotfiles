@@ -4,16 +4,13 @@
   pkgs,
 }: let
   inherit (inputs'.alejandra.overlays.default pkgs {}) alejandra;
-  # inherit (inputs'.fenix.packages.latest) rustfmt;
+  inherit (inputs'.fenix.packages.latest) rustfmt;
   inherit (inputs'.nh.packages) nh;
   inherit (inputs'.nix-secrets.packages) nix-secrets;
   inherit (lib.attrsets) attrValues;
   inherit (lib.meta) getExe';
   inherit (pkgs) mkShell;
   inherit (pkgs.lixPackageSets.latest) lix;
-
-  # TODO: remove after 586088 gets merged
-  toolchain = inputs'.fenix.packages.latest.withComponents ["cargo" "clippy" "rust-src" "rustc" "rustfmt"];
 in
   mkShell {
     name = "dotfiles-devshell";
@@ -33,9 +30,10 @@ in
       inherit (pkgs) dix nixd tack;
 
       # rust
-      # inherit rustfmt;
+      inherit rustfmt;
       # inherit (pkgs) cargo clippy rust-analyzer rustc;
-      inherit toolchain;
+      inherit (pkgs) rust-analyzer;
+      inherit (pkgs.rustPackages_1_100) cargo clippy rustc;
 
       # toml
       inherit (pkgs) tombi;
