@@ -32,7 +32,7 @@
 
 ## Related projects
 
-- [nf](https://radicle.network/nodes/rosa.radicle.network/rad:z3EZi6d3LccUz1s6UmMfuoPJfMdZ) - my personal Neovim
+- [nf](https://radicle.network/nodes/oak.radicle.garden/rad:z3EZi6d3LccUz1s6UmMfuoPJfMdZ) - my personal Neovim
   configuration
 
 ## Software
