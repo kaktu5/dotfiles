@@ -5,6 +5,7 @@
   ...
 }: let
   inherit (config.kkts.profiles) gaming;
+  inherit (lib.generators) toINI;
   inherit (lib.kkts.dag) entryAnywhere;
   inherit (lib.lists) singleton;
   inherit (lib.meta) getExe';
@@ -15,6 +16,11 @@ in
     persistenceUser'.directories = singleton {
       target = "games";
       mountOptions = ["exec"];
+    };
+
+    hjem'.files."games/.directory" = {
+      generator = toINI {};
+      value."Desktop Entry".Icon = "folder-games";
     };
 
     boot.kernelModules = ["ntsync"];
