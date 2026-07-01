@@ -19,7 +19,6 @@
     "microvm-nix": "github:microvm-nix/microvm.nix",
     "mnw": "github:gerg-l/mnw",
     "ncro": "github:manic-systems/ncro",
-    "nh": "github:nix-community/nh",
     "nib": "github:manic-systems/nib",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixos-core": "github:manic-systems/nixos-core",
@@ -258,15 +257,6 @@
     "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
     "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
     "lastModified": 1798161819,
-    "public": true
-  },
-  "nh": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "nh",
-    "rev": "83dd54a7ca29ee8f3fe3076fe76fd3cb061bdcdf",
-    "narHash": "sha256-nWhle4awlRLpZNuRTjfIQrbaALmeZ+gGRRwyj3sxkvU=",
-    "lastModified": 1796923519,
     "public": true
   },
   "nib": {

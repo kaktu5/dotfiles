@@ -59,7 +59,6 @@ inputs = {
     },
     mnw.url = "github:gerg-l/mnw",
     ncro.url = "github:manic-systems/ncro",
-    nh.url = "github:nix-community/nh",
     nib.url = "github:manic-systems/nib",
     nix-secrets.url = "github:unnamed-systems/nix-secrets",
     nixos-core = {

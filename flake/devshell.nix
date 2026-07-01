@@ -7,7 +7,6 @@
   inherit (flake') packages;
   inherit (inputs'.alejandra.overlays.default pkgs {}) alejandra;
   inherit (inputs'.fenix.packages.latest) rustfmt;
-  inherit (inputs'.nh.packages) nh;
   inherit (inputs'.nix-secrets.packages) nix-secrets;
   inherit (lib.attrsets) attrValues;
   inherit (lib.meta) getExe';
@@ -43,8 +42,8 @@ in
       inherit (pkgs) lua-language-server stylua;
 
       # nix
-      inherit alejandra nh nib nix-secrets tack;
-      inherit (pkgs) dix;
+      inherit alejandra nib nix-secrets tack;
+      inherit (pkgs) dix nh;
 
       # rust
       inherit rustfmt;
