@@ -27,14 +27,14 @@ in {
     ./xdg-desktop-portal.nix
   ];
 
-  users.users.${userName}.packages = [breezex-cursor'];
+  user'.packages = [breezex-cursor'];
 
   programs.hyprland = {
     enable = true;
     withUWSM = true;
   };
 
-  hjem.users.${userName} = {
+  hjem' = {
     xdg.config.files."hypr/hyprland.lua".text = finalConfig;
 
     environment.sessionVariables = {

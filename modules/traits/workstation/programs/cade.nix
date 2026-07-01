@@ -1,11 +1,9 @@
 {
-  config,
   inputs',
   lib,
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (inputs'.cade.packages) cade;
   inherit (lib.kkts.dag) entryAnywhere;
   inherit (lib.meta) getExe;
@@ -20,9 +18,9 @@
 
   nushellHook = runCommand "cade-hook-nu" {} "${getExe cade} --config ${cadeConfig} hook nushell > $out";
 in {
-  persistence.users.${userName}.directories = [".local/state/cade"];
+  persistenceUser'.directories = [".local/state/cade"];
 
-  users.users.${userName}.packages = [cade];
+  user'.packages = [cade];
 
   kkts.programs.nushell.extraEntries.cade = entryAnywhere "source ${nushellHook}";
 }

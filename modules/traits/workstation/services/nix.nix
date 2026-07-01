@@ -1,5 +1,4 @@
 {config, ...}: let
-  inherit (config.kkts.meta) userName;
   inherit (config.security.nix-secrets.secrets) nix-access-tokens;
 in {
   security.nix-secrets.secrets.nix-access-tokens = {
@@ -7,7 +6,7 @@ in {
     mode = "440";
   };
 
-  persistence.users.${userName}.directories = [".local/state/rom" ".local/state/tack"];
+  persistenceUser'.directories = [".local/state/rom" ".local/state/tack"];
 
   nix = {
     settings = {

@@ -16,7 +16,7 @@ in {
     pulse.enable = true;
   };
 
-  hjem.users.${userName}.xdg.config.files."pulse/client.conf" = {
+  hjem'.xdg.config.files."pulse/client.conf" = {
     generator = toKeyValue {};
     value.cookie-file = "${home}/.config/pulse/cookie";
   };

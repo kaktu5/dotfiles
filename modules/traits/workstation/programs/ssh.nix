@@ -12,12 +12,12 @@
   inherit (lib.lists) singleton;
   inherit (pkgs) openssh;
 in {
-  persistence.users.${userName}.directories = singleton {
+  persistenceUser'.directories = singleton {
     target = ".ssh";
     mode = "700";
   };
 
-  users.users.${userName}.packages = [openssh];
+  user'.packages = [openssh];
 
   programs.ssh = {
     startAgent = true;
@@ -32,7 +32,7 @@ in {
     macs = Macs;
   };
 
-  hjem.users.${userName}.files = {
+  hjem'.files = {
     ".ssh/${userName}-key.pub" = {
       text = keys.users.${userName};
       type = "copy";

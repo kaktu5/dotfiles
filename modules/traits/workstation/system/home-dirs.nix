@@ -7,7 +7,7 @@
   inherit (config.users.users.${userName}) home;
   inherit (lib.generators) toKeyValue;
 in {
-  persistence.users.${userName}.directories = [
+  persistenceUser'.directories = [
     {
       target = "projects";
       mountOptions = ["exec"];
@@ -23,7 +23,7 @@ in {
     "videos"
   ];
 
-  hjem.users.${userName}.xdg.config.files."user-dirs.dirs" = {
+  hjem'.xdg.config.files."user-dirs.dirs" = {
     generator = toKeyValue {mkKeyValue = k: v: "${k}=\"${v}\"";};
     value = {
       XDG_DOCUMENTS_DIR = "${home}/documents";

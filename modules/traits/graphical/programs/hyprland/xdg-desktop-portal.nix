@@ -1,17 +1,15 @@
 {
-  config,
   lib,
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (lib.generators) toINI;
   inherit (lib.kkts.generators) toHyprlang;
   inherit (pkgs.kdePackages) xdg-desktop-portal-kde;
 in {
   xdg.portal.extraPortals = [xdg-desktop-portal-kde];
 
-  hjem.users.${userName}.xdg.config.files = {
+  hjem'.xdg.config.files = {
     "xdg-desktop-portal/hyprland-portals.conf" = {
       generator = toINI {};
       value.preferred = {

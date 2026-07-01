@@ -4,7 +4,6 @@
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (config.kkts.profiles) gaming;
   inherit (lib.generators) mkKeyValueDefault mkValueStringDefault toKeyValue;
   inherit (lib.modules) mkIf;
@@ -31,9 +30,9 @@
   };
 in
   mkIf (gaming.enable && gaming.mangohud.enable) {
-    users.users.${userName}.packages = [package];
+    user'.packages = [package];
 
-    hjem.users.${userName}.xdg.config.files."MangoHud/MangoHud.conf" = {
+    hjem'.xdg.config.files."MangoHud/MangoHud.conf" = {
       inherit generator;
       value = {
         cpu_mhz = true;

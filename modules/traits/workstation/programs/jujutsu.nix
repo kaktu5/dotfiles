@@ -10,11 +10,11 @@
   inherit (pkgs) gitMinimal jujutsu watchman;
   inherit (pkgs.writers) writeTOML writeText;
 in {
-  persistence.users.${userName}.directories = [".config/jj/repos"];
+  persistenceUser'.directories = [".config/jj/repos"];
 
-  users.users.${userName}.packages = [gitMinimal jujutsu watchman];
+  user'.packages = [gitMinimal jujutsu watchman];
 
-  hjem.users.${userName}.xdg.config.files = {
+  hjem'.xdg.config.files = {
     "jj/config.toml" = {
       generator = writeTOML "jj-config-toml";
       value = {

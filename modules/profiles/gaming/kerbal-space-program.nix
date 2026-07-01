@@ -57,14 +57,14 @@
   };
 in
   mkIf (gaming.enable && elem "kerbal-space-program" gaming.games) {
-    persistence.users.${userName} = {
+    persistenceUser' = {
       directories = [".local/share/CKAN/downloads" ".local/share/CKAN/repos"];
       files = [".local/share/CKAN/builds-ksp.json"];
     };
 
-    users.users.${userName}.packages = [ckan desktopEntry];
+    user'.packages = [ckan desktopEntry];
 
-    hjem.users.${userName} = {
+    hjem' = {
       xdg.data.files."CKAN/config.json" = {
         inherit generator type permissions;
         value = {

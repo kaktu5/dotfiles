@@ -10,11 +10,11 @@
 
   CARGO_HOME = "${home}/.local/share/cargo";
 in {
-  persistence.users.${userName}.directories = [".local/share/cargo"];
+  persistenceUser'.directories = [".local/share/cargo"];
 
-  users.users.${userName}.packages = [bacon];
+  user'.packages = [bacon];
 
-  hjem.users.${userName} = {
+  hjem' = {
     environment.sessionVariables = {inherit CARGO_HOME;};
 
     xdg = {

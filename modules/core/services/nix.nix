@@ -1,21 +1,16 @@
 {
-  config,
   inputs,
   lib,
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (inputs) nixpkgs;
   inherit (lib.meta) getExe;
   inherit (lib.modules) mkDefault;
   inherit (pkgs.lixPackageSets.latest) lix;
 in {
-  persistence = {
-    directories = ["/var/cache/nix"];
-
-    users.${userName}.directories = [".local/cache/nix" ".local/share/nix"];
-  };
+  persistence'.directories = ["/var/cache/nix"];
+  persistenceUser'.directories = [".local/cache/nix" ".local/share/nix"];
 
   nix = {
     package = lix;

@@ -14,16 +14,14 @@ in {
 
     defaultUserShell = "/run/current-system/sw/bin/nologin";
 
-    users = {
-      # disable root login
-      root.hashedPassword = "!";
+    # disable root login
+    users.root.hashedPassword = "!";
+  };
 
-      ${userName} = {
-        isNormalUser = true;
-        uid = 1000;
-        home = "/var/home";
-        extraGroups = ["wheel"];
-      };
-    };
+  user' = {
+    isNormalUser = true;
+    uid = 1000;
+    home = "/var/home";
+    extraGroups = ["wheel"];
   };
 }

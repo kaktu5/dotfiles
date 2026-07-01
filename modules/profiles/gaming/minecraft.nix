@@ -4,7 +4,6 @@
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (config.kkts.profiles) gaming;
   inherit (lib.lists) elem singleton;
   inherit (lib.meta) getExe;
@@ -13,9 +12,9 @@
   inherit (pkgs) bubblewrap makeWrapper prismlauncher symlinkJoin;
 in
   mkIf (gaming.enable && elem "minecraft" gaming.games) {
-    persistence.users.${userName}.directories = [".local/share/PrismLauncher"];
+    persistenceUser'.directories = [".local/share/PrismLauncher"];
 
-    users.users.${userName}.packages = singleton (symlinkJoin {
+    user'.packages = singleton (symlinkJoin {
       inherit (prismlauncher) name;
       paths = [prismlauncher];
       nativeBuildInputs = [makeWrapper];

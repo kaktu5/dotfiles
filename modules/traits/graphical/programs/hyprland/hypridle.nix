@@ -5,7 +5,6 @@
   ...
 }: let
   inherit (config) systemd;
-  inherit (config.kkts.meta) userName;
   inherit (lib.kkts.generators) toHyprlang;
   inherit (lib.kkts.systemd) mkGraphicalTargetService;
   inherit (lib.meta) getExe getExe';
@@ -14,7 +13,7 @@
   loginctl = getExe' systemd.package "loginctl";
   systemctl = getExe' systemd.package "systemctl";
 in {
-  hjem.users.${userName} = {
+  hjem' = {
     systemd.services.hypridle = mkGraphicalTargetService {
       serviceConfig = {
         Slice = "background.slice";

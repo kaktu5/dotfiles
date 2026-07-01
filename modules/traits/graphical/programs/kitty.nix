@@ -4,7 +4,6 @@
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (config.kkts.theme.colors) hex';
   inherit (config.kkts.theme.fonts.fonts) monospace;
   inherit (config.kkts.theme.fonts.sizes) pt;
@@ -28,7 +27,7 @@
 in {
   environment.systemPackages = [kitty.terminfo];
 
-  hjem.users.${userName}.systemd.services.kitty = mkGraphicalTargetService {
+  hjem'.systemd.services.kitty = mkGraphicalTargetService {
     enableDefaultPath = false;
 
     serviceConfig.ExecStart = "${getExe kitty} --config ${kittyConfig} --single-instance --start-as hidden";

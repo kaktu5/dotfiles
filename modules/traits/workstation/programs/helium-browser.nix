@@ -5,7 +5,6 @@
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (config.kkts.theme.colors) rgb;
   inherit (inputs'.helium-flake.packages) helium;
   inherit (lib.attrsets) mapAttrs;
@@ -57,7 +56,7 @@
     '';
   };
 in {
-  persistence.users.${userName}.directories = [".config/net.imput.helium" ".local/cache/net.imput.helium"];
+  persistenceUser'.directories = [".config/net.imput.helium" ".local/cache/net.imput.helium"];
 
   environment.etc."chromium/policies/managed/policies.json".text = toJSON {} {
     BrowserColorScheme = "dark";
@@ -69,9 +68,9 @@ in {
     DefaultSearchProviderSuggestURL = "https://kagi.com/api/autosuggest?q={searchTerms}";
   };
 
-  users.users.${userName}.packages = [helium'];
+  user'.packages = [helium'];
 
-  hjem.users.${userName}.xdg = {
+  hjem'.xdg = {
     config.files."net.imput.helium/Default/Preferences" = {
       generator = toJSON {};
       value = {

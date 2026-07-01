@@ -5,7 +5,6 @@
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (config.kkts.persistence) store;
   inherit (inputs) lanzaboote;
   inherit (lib.lists) optional optionals singleton;
@@ -26,7 +25,7 @@ in {
     options = ["bind"];
   };
 
-  persistence = mkIf enable {
+  persistence' = mkIf enable {
     directories =
       singleton {
         target = cfg.pkiBundle;
@@ -38,7 +37,7 @@ in {
       };
   };
 
-  users.users.${userName}.packages = optionals enable [sbctl tpm2-tools];
+  user'.packages = optionals enable [sbctl tpm2-tools];
 
   boot.lanzaboote = {
     inherit enable;

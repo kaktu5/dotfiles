@@ -11,7 +11,7 @@ in {
   options.kkts.hardware.wifi.enable = mkEnableOption "wifi support";
 
   config = mkIf cfg.enable {
-    persistence.directories = ["/etc/NetworkManager/system-connections"];
+    persistence'.directories = ["/etc/NetworkManager/system-connections"];
 
     networking.networkmanager.enable = true;
 

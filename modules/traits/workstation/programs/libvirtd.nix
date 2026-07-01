@@ -11,7 +11,7 @@ in {
     libvirt = prev.libvirt.override {enableXen = false;};
   });
 
-  persistence.directories = ["/var/lib/libvirt" "/var/log/libvirt"];
+  persistence'.directories = ["/var/lib/libvirt" "/var/log/libvirt"];
 
   networking.firewall.trustedInterfaces = ["virbr0"];
 

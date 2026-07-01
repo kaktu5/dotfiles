@@ -22,7 +22,7 @@
       DefaultDeviceTimeoutSec = timeout;
     };
 in {
-  persistence = {
+  persistence' = {
     directories = ["/var/lib/systemd/rfkill" "/var/lib/systemd/timers"];
     files = ["/var/lib/systemd/random-seed"];
   };

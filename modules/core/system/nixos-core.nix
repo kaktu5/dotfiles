@@ -4,18 +4,20 @@
   lib,
   ...
 }: let
-  inherit (inputs'.nixos-core) nixosModules;
-  inherit (inputs'.nixos-core.packages) nixos-core;
+  inherit (config.kkts.meta) userName;
+  inherit (inputs'.nixos-core) nixosModules packages;
   inherit (lib.modules) mkAliasOptionModule;
   inherit (lib.options) mkOption;
   inherit (lib.types) str;
 
+  storePath = ["system" "nixos-core" "persistence" "stores" cfg.store];
+
   cfg = config.kkts.persistence;
 in {
   imports = [
-    nixosModules.default
-
-    (mkAliasOptionModule ["persistence"] ["system" "nixos-core" "persistence" "stores" cfg.store])
+    nixosModules.nixos-core
+    (mkAliasOptionModule ["persistence'"] storePath)
+    (mkAliasOptionModule ["persistenceUser'"] (storePath ++ ["users" userName]))
   ];
 
   options.kkts.persistence.store = mkOption {type = str;};
@@ -24,7 +26,7 @@ in {
     system.nixos-core = {
       enable = true;
 
-      package = nixos-core.override {
+      package = packages.nixos-core.override {
         withInitScript = false;
         withStage1 = false;
       };
@@ -35,6 +37,6 @@ in {
       persistence.enable = true;
     };
 
-    persistence.commonMountOptions = ["x-gdu.hide" "x-gvfs-hide"];
+    persistence'.commonMountOptions = ["x-gdu.hide" "x-gvfs-hide"];
   };
 }

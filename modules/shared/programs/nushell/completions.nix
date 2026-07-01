@@ -1,17 +1,15 @@
 {
-  config,
   lib,
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (lib.kkts.dag) entryAnywhere;
   inherit (lib.meta) getExe;
   inherit (pkgs) carapace runCommand;
 
   carapace-nu = runCommand "carapace.nu" {} "${getExe carapace} _carapace nushell | grep -v '^\$env.PATH' > $out";
 in {
-  users.users.${userName}.packages = [carapace];
+  user'.packages = [carapace];
 
   kkts.programs.nushell = {
     config.completions = {

@@ -3,15 +3,15 @@
   lib,
   ...
 }: let
-  inherit (inputs) ncro;
+  inherit (inputs.ncro.nixosModules) ncro;
   inherit (lib.lists) singleton;
   inherit (lib.modules) mkForce;
 
   listen = "[::1]:5151";
 in {
-  imports = [ncro.nixosModules.default];
+  imports = [ncro];
 
-  persistence.directories = singleton {
+  persistence'.directories = singleton {
     target = "/var/lib/private/ncro";
     mode = "700";
   };

@@ -1,15 +1,5 @@
-{
-  config,
-  pkgs,
-  ...
-}: let
-  inherit (config.kkts.meta) userName;
-  inherit (pkgs) firefox;
-in {
-  persistence.users.${userName}.directories = [
-    ".local/cache/mozilla/firefox"
-    ".config/mozilla/firefox"
-  ];
+{pkgs, ...}: {
+  persistenceUser'.directories = [".config/mozilla/firefox" ".local/cache/mozilla/firefox"];
 
-  users.users.${userName}.packages = [firefox];
+  user'.packages = [pkgs.firefox];
 }

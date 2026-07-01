@@ -5,7 +5,6 @@
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (lib.kkts.systemd) mkGraphicalTargetService;
   inherit (lib.meta) getExe;
   inherit (pkgs) callPackage quickshell;
@@ -15,9 +14,9 @@
     inherit (config.kkts.hardware) monitors;
   };
 in {
-  persistence.users.${userName}.directories = [".local/cache/quickshell"];
+  persistenceUser'.directories = [".local/cache/quickshell"];
 
-  hjem.users.${userName}.systemd.services.quickshell = mkGraphicalTargetService {
+  hjem'.systemd.services.quickshell = mkGraphicalTargetService {
     environment = {
       QS_CONFIG_PATH = quickshellConfig;
       QS_DISABLE_FILE_WATCHER = "1";

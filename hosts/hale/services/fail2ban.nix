@@ -1,5 +1,5 @@
 {
-  persistence.directories = ["/var/lib/fail2ban"];
+  persistence'.directories = ["/var/lib/fail2ban"];
 
   services.fail2ban = {
     enable = true;

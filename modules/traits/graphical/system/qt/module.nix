@@ -4,7 +4,6 @@
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (config.kkts.theme.fonts.fonts) monospace serif;
   inherit (config.kkts.theme.fonts.sizes) pt;
   inherit (lib.generators) toJSON;
@@ -14,9 +13,9 @@
 
   colorScheme = import ./colorscheme.nix {inherit config lib pkgs;};
 in {
-  users.users.${userName}.packages = [breeze];
+  user'.packages = [breeze];
 
-  hjem.users.${userName} = {
+  hjem' = {
     environment.sessionVariables = {
       QT_PLUGIN_PATH = [breeze qtengine] |> concatMapStringsSep ":" (pkg: pkg + /lib/qt-6/plugins);
       QT_QPA_PLATFORMTHEME = "qtengine";

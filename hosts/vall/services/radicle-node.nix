@@ -12,7 +12,7 @@
   inherit (lib.kkts.systemd) mkUserTargetService;
   inherit (pkgs) radicle-node;
 in {
-  persistence.users.${userName}.directories = [
+  persistenceUser'.directories = [
     ".local/share/radicle/cobs"
     ".local/share/radicle/keys"
     ".local/share/radicle/node"
@@ -21,9 +21,9 @@ in {
 
   networking.firewall.allowedTCPPorts = [8776];
 
-  users.users.${userName}.packages = [radicle-node];
+  user'.packages = [radicle-node];
 
-  hjem.users.${userName} = {
+  hjem' = {
     environment.sessionVariables.RAD_HOME = "${home}/.local/share/radicle";
 
     systemd.services.radicle-node = mkUserTargetService {

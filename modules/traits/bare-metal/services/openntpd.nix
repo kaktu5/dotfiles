@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   time.timeZone = "Europe/Warsaw";
 
-  environment.systemPackages = [pkgs.openntpd];
+  user'.packages = [pkgs.openntpd];
 
   services.openntpd.enable = true;
 }

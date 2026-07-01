@@ -10,7 +10,7 @@
   inherit (lib.kkts.systemd) mkGraphicalTargetService;
   inherit (pkgs.kdePackages) polkit-kde-agent-1;
 in {
-  hjem.users.${userName} = {
+  hjem' = {
     systemd.services.plasma-polkit-agent = mkGraphicalTargetService {
       environment = {
         inherit (sessionVariables) QT_PLUGIN_PATH QT_QPA_PLATFORMTHEME;

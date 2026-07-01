@@ -36,7 +36,7 @@
   };
 in
   mkIf (gaming.enable && gaming.steam.enable) {
-    persistence.users.${userName}.directories = singleton {
+    persistenceUser'.directories = singleton {
       target = ".local/share/steam";
       mountOptions = ["exec"];
     };
@@ -50,7 +50,7 @@ in
       extraCompatPackages = [proton-ge-bin];
     };
 
-    hjem.users.${userName}.xdg.data.files."steam/.config/millennium/config.json" = {
+    hjem'.xdg.data.files."steam/.config/millennium/config.json" = {
       generator = toJSON {};
       value.misc.hasShownWelcomeModal = true;
     };

@@ -4,14 +4,13 @@
   pkgs,
   ...
 }: let
-  inherit (config.kkts.meta) userName;
   inherit (config.kkts.profiles) gaming;
   inherit (lib.lists) elem singleton;
   inherit (lib.modules) mkIf;
   inherit (pkgs.ktu5) osu-bin;
 in
   mkIf (gaming.enable && elem "osu" gaming.games) {
-    persistence.users.${userName} = {
+    persistenceUser' = {
       directories = [".local/share/osu"];
 
       files = singleton {
@@ -20,5 +19,5 @@ in
       };
     };
 
-    users.users.${userName}.packages = [osu-bin];
+    user'.packages = [osu-bin];
   }

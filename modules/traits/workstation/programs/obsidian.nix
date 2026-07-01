@@ -16,11 +16,11 @@
 
   vault = "documents/obsidian";
 in {
-  persistence.users.${userName}.directories = [".config/obsidian"];
+  persistenceUser'.directories = [".config/obsidian"];
 
-  users.users.${userName}.packages = [obsidian];
+  user'.packages = [obsidian];
 
-  hjem.users.${userName} = {
+  hjem' = {
     xdg.config.files."obsidian/obsidian.json" = {
       inherit generator;
       value.vaults."0000000000000000" = {
