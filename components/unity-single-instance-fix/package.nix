@@ -7,7 +7,7 @@
   inherit (lib.kkts.versions) unstableVersion;
 in
   stdenv.mkDerivation {
-    name = "unity-single-instance-fix";
+    pname = "unity-single-instance-fix";
     version = unstableVersion self.lastModified;
 
     src = toSource {
