@@ -33,7 +33,6 @@
     "oxocarbon-nvim": "github:nyoom-engineering/oxocarbon.nvim",
     "plenary-nvim": "github:nvim-lua/plenary.nvim",
     "space-mono": "github:googlefonts/spacemono",
-    "tack": "github:manic-systems/tack",
     "telescope-nvim": "github:nvim-telescope/telescope.nvim",
     "xdg-utils-nu": "github:manic-systems/xdg-utils.nu"
   },
@@ -436,15 +435,6 @@
       "hash": "sha256-0DqY5uGiNrEZunLB87ROzGdZgKqZO19dJEotppa/CG8=",
       "outHash": "sha256-MRRwQHlBlmjcDLT6wgqsUSVF6H288gZ0xR3mYjsy5zo="
     }
-  },
-  "tack": {
-    "type": "github",
-    "owner": "manic-systems",
-    "repo": "tack",
-    "rev": "c13fa67a332494eb085c39b284a0766383fd6064",
-    "narHash": "sha256-b4cnnIxID/tmXyRJsAecDzMNky9jHiXsN7rNgAJ8Vg0=",
-    "lastModified": 1796270030,
-    "public": true
   },
   "telescope-nvim": {
     "type": "github",

@@ -7,7 +7,6 @@
   # inherit (inputs'.fenix.packages.latest) rustfmt;
   inherit (inputs'.nh.packages) nh;
   inherit (inputs'.nix-secrets.packages) nix-secrets;
-  inherit (inputs'.tack.packages) tack;
   inherit (lib.attrsets) attrValues;
   inherit (lib.meta) getExe';
   inherit (pkgs) mkShell;
@@ -30,8 +29,8 @@ in
 
     packages = attrValues {
       # nix
-      inherit alejandra nh nix-secrets tack;
-      inherit (pkgs) dix nixd;
+      inherit alejandra nh nix-secrets;
+      inherit (pkgs) dix nixd tack;
 
       # qml
       inherit (pkgs) quickshell;
