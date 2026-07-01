@@ -4,15 +4,16 @@
   ...
 }: let
   inherit (inputs') nixpkgs;
-  inherit (inputs'.lix.packages) nix;
   inherit (lib.meta) getExe;
   inherit (lib.modules) mkDefault;
+
+  package = inputs'.lix.packages.default;
 in {
   persistence'.directories = ["/var/cache/nix"];
   persistenceUser'.directories = [".local/cache/nix" ".local/share/nix"];
 
   nix = {
-    package = nix;
+    inherit package;
 
     channel.enable = false;
 
@@ -56,7 +57,7 @@ in {
     unitConfig.ConditionACPower = true;
 
     serviceConfig = {
-      ExecStartPost = "${getExe nix} store optimise";
+      ExecStartPost = "${getExe package} store optimise";
       Slice = "background.slice";
     };
   };
