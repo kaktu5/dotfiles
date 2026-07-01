@@ -1,6 +1,7 @@
 *
 !/**/
 !.gitignore
+
 !/.tack/default.nix
 !/.tack/diffs/*.diff
 !/.tack/patches/**/*.patch
@@ -33,7 +34,6 @@
 !/.editorconfig
 !/.gitattributes
 !/.mdformat.toml
-!/.qmlformat.ini
 !/.rustfmt.toml
 !/.stylua.toml
 !/.tombi.toml

@@ -32,10 +32,6 @@ in
       inherit alejandra nh nix-secrets;
       inherit (pkgs) dix nixd tack;
 
-      # qml
-      inherit (pkgs) quickshell;
-      inherit (pkgs.qt6) qtdeclarative;
-
       # rust
       # inherit rustfmt;
       # inherit (pkgs) cargo clippy rust-analyzer rustc;
