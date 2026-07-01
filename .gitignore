@@ -34,6 +34,7 @@
 !/.editorconfig
 !/.gitattributes
 !/.mdformat.toml
+!/.nib.toml
 !/.rustfmt.toml
 !/.stylua.toml
 !/.tombi.toml

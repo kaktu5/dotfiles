@@ -1,0 +1,6 @@
+lint.overrides = [
+  {
+    paths = [".tack/default.nix"],
+    ignore = ["all"],
+  }
+]
