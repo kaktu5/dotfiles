@@ -2,8 +2,8 @@
   lib,
   symlinkJoin,
   writeTextDir,
-  monitors,
-  theme,
+  monitors ? {},
+  theme ? {},
 }: let
   inherit (lib.fileset) toSource unions;
   inherit (monitors) primaryMonitor;

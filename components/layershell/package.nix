@@ -1,6 +1,6 @@
 {
-  flake,
   lib,
+  self,
   clang,
   libx11,
   libxcb,
@@ -11,10 +11,10 @@
   wayland,
   wild,
 }: let
-  inherit (flake) lastModified;
   inherit (lib.fileset) toSource unions;
   inherit (lib.kkts.versions) unstableVersion;
   inherit (rustPlatform) buildRustPackage;
+  inherit (self) lastModified;
 in
   buildRustPackage (finalAttrs: {
     pname = "layershell";
