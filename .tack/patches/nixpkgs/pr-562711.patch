@@ -1,8 +1,8 @@
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9aee3b2ee1e4ee..01eece6fa82f1c 100644
+index 927e504fc562be..4fcb13a19cd4e0 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -14993,6 +14993,13 @@
+@@ -15154,6 +15154,13 @@
      githubId = 32744028;
      keys = [ { fingerprint = "7577 13A4 9609 0C2F 51C4  018C B5C8 89A2 F195 28F6"; } ];
    };
@@ -213,15 +213,16 @@ index 00000000000000..1c974f98033546
 + environment/defaults/default_clear_color=Color(0.0885599, 0.08855992, 0.08855987, 1)
 diff --git a/pkgs/by-name/rh/rhythia/package.nix b/pkgs/by-name/rh/rhythia/package.nix
 new file mode 100644
-index 00000000000000..c8ee5bfb31b47c
+index 00000000000000..676e984353aa37
 --- /dev/null
 +++ b/pkgs/by-name/rh/rhythia/package.nix
-@@ -0,0 +1,172 @@
+@@ -0,0 +1,186 @@
 +{
 +  alsa-lib,
 +  autoPatchelfHook,
 +  buildDotnetModule,
 +  copyDesktopItems,
++  darwin,
 +  dbus,
 +  dotnetCorePackages,
 +  fetchFromGitHub,
@@ -256,6 +257,10 @@ index 00000000000000..c8ee5bfb31b47c
 +        exportPreset = "Linux x86_64";
 +        dataDir = "data_Rhythia_linuxbsd_x86_64";
 +      };
++      "aarch64-darwin" = {
++        exportPreset = "macOS";
++        dataDir = "data_Rhythia_macos_arm64";
++      };
 +    }
 +    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 +
@@ -264,6 +269,14 @@ index 00000000000000..c8ee5bfb31b47c
 +  godot = godotPackages_4_7.godot-mono.override {
 +    useDotnetFromEnv = true;
 +  };
++
++  exportPresetDir =
++    if stdenv.hostPlatform.isLinux then
++      ".local/share/godot/"
++    else if stdenv.hostPlatform.isDarwin then
++      "Library/Application Support/Godot/"
++    else
++      throw "Unsupported system: ${stdenv.hostPlatform.system}";
 +in
 +
 +buildDotnetModule (finalAttrs: {
@@ -282,6 +295,7 @@ index 00000000000000..c8ee5bfb31b47c
 +  strictDeps = true;
 +
 +  patches = [
++    # TODO: remove both when new version is released
 +    ./add-aarch64-linux-export-preset.patch
 +    ./enable-s3tc-bptc-image-compression.patch
 +  ];
@@ -302,33 +316,38 @@ index 00000000000000..c8ee5bfb31b47c
 +    autoPatchelfHook
 +    copyDesktopItems
 +    godot
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.autoSignDarwinBinariesHook
 +  ];
 +
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Rhythia";
-+      desktopName = "Rhythia";
-+      genericName = finalAttrs.meta.description;
-+      comment = finalAttrs.meta.description;
-+      icon = "Rhythia";
-+      exec = "Rhythia";
-+      categories = [ "Game" ];
-+      keywords = [
-+        "rhythm"
-+        "rhythia"
-+      ];
-+      singleMainWindow = true;
-+      terminal = false;
-+      prefersNonDefaultGPU = true;
-+    })
++  runtimeDependencies = [
++    dbus
++    fontconfig
++    libGL
++    pulseaudio
++    vulkan-loader
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
++    libx11
++    libxcursor
++    libxext
++    libxi
++    libxinerama
++    libxkbcommon
++    libxrandr
++    libxrender
++    udev
++    wayland
 +  ];
 +
 +  buildPhase = ''
 +    runHook preBuild
 +
 +    export HOME=$(mktemp -d)
-+    mkdir -p "$HOME"/.local/share/godot/
-+    ln -s "${godot.export-templates-bin}"/share/godot/export_templates "$HOME"/.local/share/godot/
++    mkdir -p "$HOME/${exportPresetDir}"
++    ln -s "${godot.export-templates-bin}/share/godot/export_templates" "$HOME/${exportPresetDir}"
 +
 +    mkdir -p ./build
 +    godot4.7-mono --headless --export-release "${exportPreset}" ./build/Rhythia
@@ -351,37 +370,32 @@ index 00000000000000..c8ee5bfb31b47c
 +    runHook postInstall
 +  '';
 +
-+  postFixup = ''
-+    patchelf --add-rpath "$out/libexec:${
-+      lib.makeLibraryPath [
-+        alsa-lib
-+        dbus
-+        fontconfig
-+        libGL
-+        libx11
-+        libxcursor
-+        libxext
-+        libxi
-+        libxinerama
-+        libxkbcommon
-+        libxrandr
-+        libxrender
-+        pulseaudio
-+        udev
-+        vulkan-loader
-+        wayland
-+      ]
-+    }" $out/libexec/Rhythia
-+  '';
++  desktopItems = [
++    (makeDesktopItem {
++      name = "Rhythia";
++      desktopName = "Rhythia";
++      genericName = finalAttrs.meta.description;
++      comment = finalAttrs.meta.description;
++      icon = "Rhythia";
++      exec = "Rhythia";
++      categories = [ "Game" ];
++      keywords = [
++        "rhythm"
++        "rhythia"
++      ];
++      singleMainWindow = true;
++      terminal = false;
++      prefersNonDefaultGPU = true;
++    })
++  ];
 +
 +  meta = {
 +    homepage = "https://wiki.rhythia.net/";
 +    description = "Aim-based rhythm game client built in Godot 4";
 +    license = lib.licenses.agpl3Only;
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
++    # TODO: currently code signing on macos is broken
++    # add lib.platforms.darwin when that's fixed
++    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [
 +      karol-broda
 +      poz
@@ -389,61 +403,3 @@ index 00000000000000..c8ee5bfb31b47c
 +    mainProgram = "Rhythia";
 +  };
 +})
-diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
-index 21203d65725a6c..9da5a9c239bfe4 100644
---- a/pkgs/development/tools/godot/common.nix
-+++ b/pkgs/development/tools/godot/common.nix
-@@ -79,6 +79,7 @@
-   # https://github.com/godotengine/godot/pull/73504
-   withWayland ? stdenv.hostPlatform.isLinux,
-   withX11 ? stdenv.hostPlatform.isLinux,
-+  useDotnetFromEnv ? false,
-   wslay,
-   zip,
-   zstd,
-@@ -595,7 +596,7 @@ let
-               sdl3
-             ]
-           )
--          ++ lib.optionals (editor && withMono) dotnet-sdk.packages
-+          ++ lib.optionals ((!useDotnetFromEnv) && editor && withMono) dotnet-sdk.packages
-           ++ lib.optional withAlsa alsa-lib
-           ++ lib.optional (withX11 || withWayland) libxkbcommon
-           ++ lib.optionals withX11 [
-@@ -757,7 +758,7 @@ let
-           inherit updateScript;
-           tests =
-             mkTests finalAttrs.finalPackage dotnet-sdk
--            // lib.optionalAttrs (editor && withMono) {
-+            // lib.optionalAttrs ((!useDotnetFromEnv) && editor && withMono) {
-               sdk-override = mkTests finalAttrs.finalPackage dotnet-sdk_alt;
-             };
-         }
-@@ -833,7 +834,7 @@ let
-             installPhase = ''
-               runHook preInstall
- 
--              mkdir -p "$out"/{bin,libexec,share/applications,nix-support}
-+              mkdir -p "$out"/{bin,libexec,share/applications}
- 
-               cp -d "$unwrapped"/bin/* "$out"/bin/
-               ln -s "$unwrapped"/libexec/* "$out"/libexec/
-@@ -844,13 +845,17 @@ let
-               substituteInPlace "$out/share/applications/org.godotengine.Godot${lib.versions.majorMinor version}${suffix}.desktop" \
-                 --replace-fail "Exec=$unwrapped/bin/godot${suffix}" "Exec=$out/bin/godot${suffix}"
-               ln -s "$unwrapped"/share/icons $out/share/
-+            ''
-+            + lib.optionalString (!useDotnetFromEnv) ''
-+              mkdir -p "$out"/nix-support
- 
-               # ensure dotnet hooks get run
-               echo "${finalAttrs.dotnet-sdk}" >> "$out"/nix-support/propagated-build-inputs
- 
-               wrapProgram "$out"/libexec/${binary} \
-                 --prefix PATH : "${lib.makeBinPath [ finalAttrs.dotnet-sdk ]}"
--
-+            ''
-+            + ''
-               runHook postInstall
-             '';
- 
