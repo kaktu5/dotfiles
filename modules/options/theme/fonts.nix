@@ -29,10 +29,11 @@
     };
   };
 
-  mkFontSizeOption = default: (mkOption {
-    type = positive;
-    inherit default;
-  });
+  mkFontSizeOption = default:
+    mkOption {
+      type = positive;
+      inherit default;
+    };
 
   ptToPx = pt: ceil (pt * 4.0 / 3.0);
 in {

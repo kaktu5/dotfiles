@@ -22,28 +22,29 @@
 
   wrapper = buildFHSEnv {
     name = "kerbal-space-program-env";
-    targetPkgs = _: (attrValues {
-      inherit
-        (pkgs)
-        SDL2
-        alsa-lib
-        corefonts
-        glibc
-        libGL
-        libGLU
-        libpulseaudio
-        libx11
-        libxcursor
-        libxext
-        libxi
-        libxinerama
-        libxrandr
-        libxxf86vm
-        udev
-        zlib
-        ;
-      inherit (pkgs.stdenv.cc.cc) lib;
-    });
+    targetPkgs = _:
+      attrValues {
+        inherit
+          (pkgs)
+          SDL2
+          alsa-lib
+          corefonts
+          glibc
+          libGL
+          libGLU
+          libpulseaudio
+          libx11
+          libxcursor
+          libxext
+          libxi
+          libxinerama
+          libxrandr
+          libxxf86vm
+          udev
+          zlib
+          ;
+        inherit (pkgs.stdenv.cc.cc) lib;
+      };
     profile = "export SDL_VIDEODRIVER=x11";
     runScript = "${home}/${kspDir}/game/KSP.x86_64 -single-instance";
   };

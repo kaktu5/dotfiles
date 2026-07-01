@@ -37,6 +37,7 @@ in {
       type = str;
       default = let
         env = entryAnywhere "load-env ${toNuon {} cfg.env}";
+        # nib: ignore[shadowed-binding]
         config = entryAnywhere "$env.config = $env.config | merge deep ${toNuon {} cfg.config}";
         aliases =
           cfg.aliases

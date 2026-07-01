@@ -27,27 +27,28 @@ in
   buildFHSEnv {
     inherit pname version;
 
-    targetPkgs = pkgs: (attrValues {
-      inherit appimage-exec;
-      inherit
-        (pkgs)
-        alsa-lib
-        icu
-        libglvnd
-        libx11
-        libxext
-        libxfixes
-        libxi
-        libxkbcommon
-        libxrandr
-        libxscrnsaver
-        openssl
-        udev
-        vulkan-loader
-        wayland
-        xdg-utils
-        ;
-    });
+    targetPkgs = pkgs:
+      attrValues {
+        inherit appimage-exec;
+        inherit
+          (pkgs)
+          alsa-lib
+          icu
+          libglvnd
+          libx11
+          libxext
+          libxfixes
+          libxi
+          libxkbcommon
+          libxrandr
+          libxscrnsaver
+          openssl
+          udev
+          vulkan-loader
+          wayland
+          xdg-utils
+          ;
+      };
 
     runScript = "appimage-exec.sh -w ${contents} --";
 

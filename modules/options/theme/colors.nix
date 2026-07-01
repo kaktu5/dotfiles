@@ -27,32 +27,35 @@
   }:
     toHex r + toHex g + toHex b;
 
-  rgbToHex' = rgb: "#" + rgbToHex rgb;
+  rgbToHex' = color: "#" + rgbToHex color;
 
-  mkRgbColorOption = default: (mkOption {
-    type = submodule {
-      options = let
-        t = mkOption {type = ints.between 0 255;};
-      in {
-        r = t;
-        g = t;
-        b = t;
+  mkRgbColorOption = default:
+    mkOption {
+      type = submodule {
+        options = let
+          t = mkOption {type = ints.between 0 255;};
+        in {
+          r = t;
+          g = t;
+          b = t;
+        };
       };
+      inherit default;
     };
-    inherit default;
-  });
 
-  mkHexColorOption = default: (mkOption {
-    type = str;
-    inherit default;
-    readOnly = true;
-  });
+  mkHexColorOption = default:
+    mkOption {
+      type = str;
+      inherit default;
+      readOnly = true;
+    };
 
-  mkAnsiOption = default: (mkOption {
-    type = ints.between 0 15;
-    inherit default;
-    readOnly = true;
-  });
+  mkAnsiOption = default:
+    mkOption {
+      type = ints.between 0 15;
+      inherit default;
+      readOnly = true;
+    };
 in {
   rgb = mapAttrs (_: mkRgbColorOption) {
     bg0 = rgb 5 8 8; # oklab 0.130 0.006 210

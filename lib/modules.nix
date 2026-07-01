@@ -1,7 +1,7 @@
 {lib}: let
   inherit (builtins) readDir;
   inherit (lib.attrsets) mapAttrsToList;
-  inherit (lib.lists) concatLists;
+  inherit (lib.lists) concatLists optional;
   inherit (lib.strings) hasSuffix;
   inherit (lib.trivial) pathExists;
 
@@ -18,10 +18,8 @@ in {
         in
           if type == "directory" then
             self.modulesFromDirRec path
-          else if type == "regular" && hasSuffix ".nix" name then
-            [path]
           else
-            []
+            optional (type == "regular" && hasSuffix ".nix" name) path
       )
       |> concatLists;
 }
