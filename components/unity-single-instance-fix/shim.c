@@ -23,37 +23,21 @@ patch(void* buf, size_t len)
     memcpy(buf, fake, sizeof fake - 1);
 }
 
-FILE*
-fopen(const char* pathname, const char* mode)
-{
-  static FILE* (*real_fopen)(const char*, const char*) = NULL;
-  if (!real_fopen)
-    real_fopen = dlsym(RTLD_NEXT, "fopen");
-  opened_proc_file = NULL;
+#define DEFINE_FOPEN(name)                                                                                             \
+  FILE* name(const char* pathname, const char* mode)                                                                   \
+  {                                                                                                                    \
+    static FILE* (*real_fn)(const char*, const char*) = NULL;                                                          \
+    if (!real_fn)                                                                                                      \
+      real_fn = dlsym(RTLD_NEXT, #name);                                                                               \
+    opened_proc_file = NULL;                                                                                           \
+    FILE* ret = real_fn(pathname, mode);                                                                               \
+    if (ret && strncmp(pathname, "/proc/", 6) == 0)                                                                    \
+      opened_proc_file = ret;                                                                                          \
+    return ret;                                                                                                        \
+  }
 
-  FILE* ret = real_fopen(pathname, mode);
-
-  if (ret && strncmp(pathname, "/proc/", 6) == 0)
-    opened_proc_file = ret;
-
-  return ret;
-}
-
-FILE*
-fopen64(const char* pathname, const char* mode)
-{
-  static FILE* (*real_fopen64)(const char*, const char*) = NULL;
-  if (!real_fopen64)
-    real_fopen64 = dlsym(RTLD_NEXT, "fopen64");
-  opened_proc_file = NULL;
-
-  FILE* ret = real_fopen64(pathname, mode);
-
-  if (ret && strncmp(pathname, "/proc/", 6) == 0)
-    opened_proc_file = ret;
-
-  return ret;
-}
+DEFINE_FOPEN(fopen)
+DEFINE_FOPEN(fopen64)
 
 size_t
 fread(void* ptr, size_t size, size_t nmemb, FILE* stream)
@@ -70,47 +54,29 @@ fread(void* ptr, size_t size, size_t nmemb, FILE* stream)
 
 static _Thread_local int opened_proc_fd = -1;
 
-int
-open(const char* pathname, int flags, ...)
-{
-  static int (*real_open)(const char*, int, ...) = NULL;
-  if (!real_open)
-    real_open = dlsym(RTLD_NEXT, "open");
-
-  mode_t mode = 0;
-  if ((flags & O_CREAT) || (flags & O_TMPFILE) == O_TMPFILE) {
-    va_list ap;
-    va_start(ap, flags);
-    mode = va_arg(ap, mode_t);
-    va_end(ap);
+#define DEFINE_OPEN(name)                                                                                              \
+  int name(const char* pathname, int flags, ...)                                                                       \
+  {                                                                                                                    \
+    static int (*real_fn)(const char*, int, ...) = NULL;                                                               \
+    if (!real_fn)                                                                                                      \
+      real_fn = dlsym(RTLD_NEXT, #name);                                                                               \
+    mode_t mode = 0;                                                                                                   \
+    int has_mode = 0;                                                                                                  \
+    if (flags & O_CREAT) {                                                                                             \
+      va_list ap;                                                                                                      \
+      va_start(ap, flags);                                                                                             \
+      mode = va_arg(ap, mode_t);                                                                                       \
+      va_end(ap);                                                                                                      \
+      has_mode = 1;                                                                                                    \
+    }                                                                                                                  \
+    int fd = has_mode ? real_fn(pathname, flags, mode) : ((int (*)(const char*, int))real_fn)(pathname, flags);        \
+    if (fd >= 0 && strncmp(pathname, "/proc/", 6) == 0)                                                                \
+      opened_proc_fd = fd;                                                                                             \
+    return fd;                                                                                                         \
   }
 
-  int fd = real_open(pathname, flags, mode);
-  if (fd >= 0 && strncmp(pathname, "/proc/", 6) == 0)
-    opened_proc_fd = fd;
-  return fd;
-}
-
-int
-open64(const char* pathname, int flags, ...)
-{
-  static int (*real_open64)(const char*, int, ...) = NULL;
-  if (!real_open64)
-    real_open64 = dlsym(RTLD_NEXT, "open64");
-
-  mode_t mode = 0;
-  if ((flags & O_CREAT) || (flags & O_TMPFILE) == O_TMPFILE) {
-    va_list ap;
-    va_start(ap, flags);
-    mode = va_arg(ap, mode_t);
-    va_end(ap);
-  }
-
-  int fd = real_open64(pathname, flags, mode);
-  if (fd >= 0 && strncmp(pathname, "/proc/", 6) == 0)
-    opened_proc_fd = fd;
-  return fd;
-}
+DEFINE_OPEN(open)
+DEFINE_OPEN(open64)
 
 ssize_t
 read(int fd, void* buf, size_t count)
