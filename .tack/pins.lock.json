@@ -42,9 +42,9 @@
     "type": "github",
     "owner": "kamadorueda",
     "repo": "alejandra",
-    "rev": "30c2a44aec98da8cde77c83c68e5f1de445813d4",
-    "narHash": "sha256-c6syPMe2mclqWrTdpjwwKBySOqtqMSsIbwvk8e1/jII=",
-    "lastModified": 1798045889,
+    "rev": "a290acafc6c5c2f312f8d19ffb5e68254a69ae83",
+    "narHash": "sha256-OvCYT64Qd3k9Bs3rDh+gw+gfv0zWyq9lU1gIaQ5X4oo=",
+    "lastModified": 1798227497,
     "public": true
   },
   "blink-indent": {
@@ -381,12 +381,12 @@
     "type": "github",
     "owner": "sjhgvr",
     "repo": "oisd",
-    "rev": "70fc8a9b5d95407e760abb2d1dc7b4f407b54167",
-    "narHash": "sha256-c379tsFHOrV5C1XbrDgKbSinKI367FpIoo0iyRReiEA=",
-    "lastModified": 1798207663,
+    "rev": "58492496a9ddab46798cdf2724690e6222152f7c",
+    "narHash": "sha256-V99xtC2/Qjsi81iTc8gP+1cj/WNevzpthCuv+LFBK/s=",
+    "lastModified": 1798229244,
     "archive": {
-      "hash": "sha256-3JgOpONgpR/dda9imicIumZYBtdSnnxTep5tLr0pDHs=",
-      "outHash": "sha256-QxK/0jg4FfBED1LBP/0aj3IDMhyt8mAEsM+RGh17oFU="
+      "hash": "sha256-16wcNGoJM28QUsOVyTw4OYU1X0K7DBPqoJRqnSOflE8=",
+      "outHash": "sha256-6WTSJ9EEujr7g000YNvbDW9StAoEyssaCL3pJlLV4zA="
     },
     "public": true
   },
