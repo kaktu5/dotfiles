@@ -15,6 +15,7 @@ groups = {
   neovim-start = {fetch_mode = "build", type = "fetch"},
   sources.type = "fetch",
 }
+
 inputs = {
   nixos.nixpkgs = {
     patches = [
