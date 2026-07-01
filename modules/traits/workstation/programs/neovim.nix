@@ -20,6 +20,7 @@ in {
     xdg.mime-apps.default-applications =
       (_: "nvim.desktop")
       |> genAttrs [
+        "application/x-desktop"
         "text/markdown"
         "text/plain"
       ];
