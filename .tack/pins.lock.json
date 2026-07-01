@@ -15,6 +15,7 @@
     "hjem": "github:feel-co/hjem",
     "lanzaboote": "github:nix-community/lanzaboote",
     "license-list-data": "github:spdx/license-list-data",
+    "lix": "https://git.lix.systems/lix-project/lix/archive/main.tar.gz",
     "lz-n": "github:lumen-oss/lz.n",
     "microvm-nix": "github:microvm-nix/microvm.nix",
     "mnw": "github:gerg-l/mnw",
@@ -209,6 +210,12 @@
       "outHash": "sha256-6DWf1rvOimmGsXYwJI6pOGzqX7kg4dQ5rJXy1oygjEc="
     },
     "public": true
+  },
+  "lix": {
+    "type": "tarball",
+    "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/0619b904277d395ed5a643422ec66b12651c6534.tar.gz?rev=0619b904277d395ed5a643422ec66b12651c6534",
+    "narHash": "sha256-dxSmP/itSdVRUzSirz9BQF0M+cms0oGzmo62oohr4RI=",
+    "lastModified": 1797552798
   },
   "lz-n": {
     "type": "github",
@@ -474,6 +481,21 @@
     "public": true,
     "tag": "v0.2.2",
     "version": "0.2.2"
+  },
+  "typst-preview-nvim": {
+    "type": "github",
+    "owner": "chomosuke",
+    "repo": "typst-preview.nvim",
+    "rev": "1c2e19486397be1c580b560fc50ee36abe329c46",
+    "narHash": "sha256-UTugVfydwGTmf5RomQ0R72Yf6fSz8gGeY/fg51qW454=",
+    "lastModified": 1784044626,
+    "archive": {
+      "hash": "sha256-eq303+h0Xq2dD0PlPnftr4Fxr2TQ1TJsA7nBnTPrX68=",
+      "outHash": "sha256-T+U7oWCM9MA4NaR7bdHD0mae9obUouMV8tdSReJBah8="
+    },
+    "public": true,
+    "tag": "v1.6.0",
+    "version": "1.6.0"
   },
   "xdg-utils-nu": {
     "type": "github",

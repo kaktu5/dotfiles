@@ -34,6 +34,7 @@ fenix = { omit_inputs = ["rust-analyzer-src"], url = "github:nix-community/fenix
 helium-flake.url = "github:amaanq/helium-flake"
 hjem.url = "github:feel-co/hjem"
 lanzaboote = { omit_inputs = ["pre-commit"], url = "github:nix-community/lanzaboote" }
+lix.url = "https://git.lix.systems/lix-project/lix/archive/main.tar.gz"
 microvm-nix = { omit_inputs = ["spectrum"], url = "github:microvm-nix/microvm.nix" }
 mnw.url = "github:gerg-l/mnw"
 ncro.url = "github:manic-systems/ncro"
