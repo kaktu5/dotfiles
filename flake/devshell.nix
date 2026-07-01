@@ -17,6 +17,10 @@
   selene = (pkgs.selene.overrideAttrs (old: {
     cargoBuildFlags = old.cargoBuildFlags or [] ++ ["--features=lua52"];
   })).override {robloxSupport = false;};
+
+  tack = pkgs.tack.overrideAttrs (_: {
+    patches = [../tack.patch];
+  });
 in
   mkShell {
     name = "dotfiles-devshell";
@@ -37,8 +41,8 @@ in
       inherit (pkgs) lua-language-server stylua;
 
       # nix
-      inherit alejandra nh nix-secrets;
-      inherit (pkgs) dix nixd tack;
+      inherit alejandra nh nix-secrets tack;
+      inherit (pkgs) dix nixd;
 
       # rust
       inherit rustfmt;

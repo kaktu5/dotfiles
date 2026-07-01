@@ -1,0 +1,27 @@
+From 1ecae446be00f2eaa8fd7dfd1b18ccefb77da1aa Mon Sep 17 00:00:00 2001
+From: kaktu5 <108426150+kaktu5@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 11:48:39 +0100
+Subject: [PATCH] read shorturls with as_table_like
+
+---
+ src/pins.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/pins.rs b/src/pins.rs
+index e8a64f0..1565b47 100644
+--- a/src/pins.rs
++++ b/src/pins.rs
+@@ -558,8 +558,8 @@ impl PinsDoc {
+ 
+     pub fn shorturls(&self) -> ShortUrls<'_> {
+         let mut templates = BTreeMap::new();
+-        if let Some(table) = self.doc.get("shorturls").and_then(Item::as_table) {
+-            for (key, value) in table {
++        if let Some(table) = self.doc.get("shorturls").and_then(Item::as_table_like) {
++            for (key, value) in table.iter() {
+                 if let Some(val) = value.as_str() {
+                     templates.insert(key, val);
+                 }
+-- 
+2.56.1
+

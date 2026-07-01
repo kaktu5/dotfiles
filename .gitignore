@@ -41,3 +41,5 @@
 !/flake.nix
 !/license
 !/readme.md
+
+!/tack.patch
