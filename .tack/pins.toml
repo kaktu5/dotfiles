@@ -4,35 +4,32 @@ shorturls = {
 }
 
 all_follow = {
-  # crane = [],
+  crane = [],
   fenix = [],
   nixpkgs = ["nixpkgs-lib"],
-  rust-overlay = [],
 }
-
-omit_inputs.names = ["flake-compat"]
 
 groups = {
   data.type = "fetch",
-  neovim-opt = { fetch_mode = "build", type = "fetch" },
-  neovim-start = { fetch_mode = "build", type = "fetch" },
+  neovim-opt = {fetch_mode = "build", type = "fetch"},
+  neovim-start = {fetch_mode = "build", type = "fetch"},
   sources.type = "fetch",
 }
 inputs = {
-  nixos = {
-    nixpkgs = {
-      patches = [
-        "github:nixos/nixpkgs/pull/538852", # rhythia
-      ],
-      url = "channel:nixos-unstable",
-    },
+  nixos.nixpkgs = {
+    patches = [
+      "github:nixos/nixpkgs/pull/538852", # rhythia
+    ],
+    url = "channel:nixos-unstable",
   },
 
   firstparty.obsidian-bases-tasks.url = "rad:z4FC12ufxa84RxepxeNMXm5PJUycy",
 
   thirdparty = {
-    affinity-nix.url = "github:mrshmllow/affinity-nix",
-    alejandra.url = "github:kamadorueda/alejandra",
+    alejandra = {
+      omit_inputs = ["flakeCompat"],
+      url = "github:kamadorueda/alejandra",
+    },
     cade.url = "github:manic-systems/cade",
     fenix = {
       omit_inputs = ["rust-analyzer-src"],
@@ -44,7 +41,17 @@ inputs = {
       omit_inputs = ["pre-commit"],
       url = "github:nix-community/lanzaboote",
     },
-    lix.url = "https://git.lix.systems/lix-project/lix/archive/main.tar.gz",
+    lix = {
+      omit_inputs = [
+        "flake-compat",
+        "flakey-profile",
+        "nix2container",
+        "nix_2_18",
+        "nixpkgs-regression",
+        "pre-commit-hooks",
+      ],
+      url = "git+https://git.lix.systems/lix-project/lix",
+    },
     microvm-nix = {
       omit_inputs = ["spectrum"],
       url = "github:microvm-nix/microvm.nix",
@@ -57,7 +64,6 @@ inputs = {
       patches = ["patches/nixos-core/dont-create-home-dirs.patch"],
       url = "github:manic-systems/nixos-core",
     },
-    override-utils.url = "github:gabriella439/override-utils",
     xdg-utils-nu.url = "github:manic-systems/xdg-utils.nu",
   },
 
