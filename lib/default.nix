@@ -2,14 +2,13 @@
   inputs,
   self,
 }: let
-  inherit (inputs) mnw nixpkgs override-utils;
+  inherit (inputs) mnw nixpkgs;
   inherit (nixpkgs.lib.fixedPoints) fix;
 in
   fix (lib:
     nixpkgs.lib
     // {
       mnw = mnw.lib;
-      overrideUtils = override-utils.lib;
 
       kkts = {
         dag = import ./dag.nix {inherit lib;};
